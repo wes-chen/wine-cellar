@@ -34,6 +34,10 @@ Edit `wines.json` and push, or tap **Edit the list** at the bottom of the page t
 
 Every field is optional except `producer`.
 
+## Printing
+
+Tap **Print it** at the foot of the page (or use the browser's Print). You get the list as a wine list on white paper: two columns, one page for the current cellar, with no buttons, chart, links or prices. It prints what's showing, so filter first (tap Reds, or search "picchetti") to print just that part.
+
 ## Recently opened
 
 When you open a bottle, lower its `quantity` (or delete the entry) and commit. The page reads the history of `wines.json` on GitHub and lists the last few bottles that went down, with the date of the change, under **Recently opened** at the foot of the list. Renaming a wine doesn't count as opening it. Nothing to fill in; the section is hidden until there's something to show.

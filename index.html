@@ -122,13 +122,43 @@
   .tok.on { text-decoration-color: var(--accent); }
   @media (hover: hover) { .tok:hover { color: var(--accent); } }
   .gone { display: none !important; }
+  .edit .print { background: none; border: 0; padding: 8px 2px; font: inherit; color: var(--fg); cursor: pointer; text-decoration: underline 1px var(--rule); text-underline-offset: 4px; }
+  @media (hover: hover) { .edit .print:hover { color: var(--accent); } }
+
+
   .empty { text-align: center; font-style: italic; color: var(--muted); margin-top: 48px; }
   .arr { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; font-size: 14px; color: var(--muted); margin: 6px 0 0; }
   .arr + #list > section:first-child { margin-top: 26px; }
   .arr button { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 8px 1px; }
   .arr button[aria-pressed="true"] { color: var(--fg); font-style: italic; text-decoration: underline 1px var(--accent); text-underline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { .line .more { transition: none; } }
-</style>
+  /* Printed: the list as a two-column menu on white paper (kept last so it overrides the screen rules). It prints what's shown, so filter first
+     to print just the reds. Controls, the vintage chart, links and the money total stay off paper. */
+  @media print {
+    :root { --bg: #fff; --fg: #1a1414; --muted: #5a5050; --rule: #b5aaaa; --accent: #6e1e24; }
+    @page { margin: 14mm 14mm; }
+    html, body { background: #fff; }
+    body { font-size: 11pt; line-height: 1.3; }
+    main { max-width: none; padding: 0; }
+    #list { max-width: 120mm; margin: 7mm auto 0; padding: 0 1.5mm; }   /* one style showing: a centered column */
+    #list:has(> section:not(.gone) ~ section:not(.gone)) { max-width: none; columns: 2; column-gap: 12mm; column-rule: 1px solid var(--rule); }
+    .carte, .years, .cap, .now, .arr, .total, .opened, .edit, .line .more, .line .due, .orn { display: none !important; }
+    .mast { margin-bottom: 4mm; }
+    .mast h1 { font-size: 30pt; margin: 2mm 0 1mm; }
+    .mast .house, .mast .date { color: var(--muted); }
+    #list > section:first-child, .arr + #list > section:first-child { margin-top: 0; }
+    section { margin: 0 0 6mm; break-inside: avoid; }   /* a style stays in one column when it fits */
+    h2 { margin-bottom: 2mm; }
+    h2 { break-after: avoid; }
+    .sub { break-after: avoid; margin: 2.5mm 0 0; }
+    .sub small { font-size: 9.5pt; }
+    .sub .tok { font-size: 12.5pt; }
+    .pgrp { break-inside: avoid; }
+    .line { break-inside: avoid; }
+    .line .row { padding: .8mm 0; color: var(--fg); }
+    .line.open .nm { color: var(--fg); }
+    .line, .sub, h2 { transition: none !important; transform: none !important; opacity: 1 !important; }
+  }</style>
 </head>
 <body>
 <main>
@@ -153,7 +183,7 @@
   <div id="list"></div>
   <div class="total" id="total" aria-live="polite"></div>
   <div class="opened" id="opened" role="region" hidden aria-labelledby="opened-h"><h2 id="opened-h">Recently opened</h2><ol id="opened-list"></ol></div>
-  <p class="edit"><a href="https://github.com/wes-chen/wine-cellar/edit/main/wines.json" target="_blank" rel="noopener">Edit the list</a> on GitHub</p>
+  <p class="edit"><a href="https://github.com/wes-chen/wine-cellar/edit/main/wines.json" target="_blank" rel="noopener">Edit the list</a> on GitHub · <button type="button" class="print" id="print">Print it</button></p>
 </main>
 <script>
 /* ---------- small helpers ---------- */
@@ -451,6 +481,7 @@ document.addEventListener("click", e => {
 $("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); update(); });
 new IntersectionObserver(([en]) => $("now").classList.toggle("stuck", en.intersectionRatio < 1), { threshold: 1, rootMargin: "-1px 0px 0px 0px" }).observe($("now"));
 readURL(); syncBy(); asOf(); recentlyOpened();
+$("print").addEventListener("click", () => print());
 loadWines().then(w => { wines = w; render(); }).catch(err => { $("list").innerHTML = `<p class="empty">Couldn't read wines.json: ${esc(err.message)}</p>`; });
 
 // Offline copy and "add to home screen". Relative path so it works under /wine-cellar/.
