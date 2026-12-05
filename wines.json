@@ -25,7 +25,7 @@
     "price": 85
   },
   {
-    "producer": "Picchetti",
+    "producer": "Picchetti Winery",
     "name": "Merlot",
     "vintage": 2023,
     "type": "red",
@@ -36,7 +36,7 @@
     "price": 54.95
   },
   {
-    "producer": "Picchetti",
+    "producer": "Picchetti Winery",
     "name": "Malbec",
     "vintage": 2022,
     "type": "red",
@@ -48,7 +48,7 @@
     "price": 49.95
   },
   {
-    "producer": "Picchetti",
+    "producer": "Picchetti Winery",
     "name": "Sangiovese",
     "vintage": 2023,
     "type": "red",
@@ -59,7 +59,7 @@
     "price": 49.95
   },
   {
-    "producer": "Picchetti",
+    "producer": "Picchetti Winery",
     "name": "Syrah",
     "vintage": 2023,
     "type": "red",
@@ -70,7 +70,7 @@
     "price": 58.95
   },
   {
-    "producer": "Picchetti",
+    "producer": "Picchetti Winery",
     "name": "Zinfandel",
     "vintage": 2022,
     "type": "red",
@@ -82,7 +82,7 @@
     "price": 69.95
   },
   {
-    "producer": "Picchetti",
+    "producer": "Picchetti Winery",
     "name": "Malbec",
     "vintage": 2021,
     "type": "red",
@@ -94,7 +94,7 @@
     "price": 49.95
   },
   {
-    "producer": "Picchetti",
+    "producer": "Picchetti Winery",
     "name": "Malbec",
     "vintage": 2019,
     "type": "red",
@@ -105,7 +105,7 @@
     "price": 49.95
   },
   {
-    "producer": "Picchetti",
+    "producer": "Picchetti Winery",
     "name": "Cinsault",
     "vintage": 2023,
     "type": "red",
@@ -116,7 +116,7 @@
     "price": 58.95
   },
   {
-    "producer": "Picchetti",
+    "producer": "Picchetti Winery",
     "name": "Cabernet Sauvignon",
     "vintage": 2023,
     "type": "red",
@@ -128,7 +128,7 @@
     "price": 69.95
   },
   {
-    "producer": "Picchetti",
+    "producer": "Picchetti Winery",
     "name": "Brothers Blend",
     "vintage": 2023,
     "type": "red",
@@ -140,7 +140,7 @@
     "price": 54.95
   },
   {
-    "producer": "Vidovich",
+    "producer": "Vidovich Vineyards",
     "name": "Rosé",
     "vintage": 2025,
     "type": "rosé",
@@ -150,7 +150,7 @@
     "price": 32
   },
   {
-    "producer": "Vidovich",
+    "producer": "Vidovich Vineyards",
     "name": "Pinot Noir",
     "vintage": 2024,
     "type": "red",
@@ -161,7 +161,7 @@
     "price": 38
   },
   {
-    "producer": "Vidovich",
+    "producer": "Vidovich Vineyards",
     "name": "Chardonnay",
     "vintage": 2025,
     "type": "white",
@@ -172,7 +172,7 @@
     "price": 38
   },
   {
-    "producer": "Vidovich",
+    "producer": "Vidovich Vineyards",
     "name": "Solera",
     "type": "fortified",
     "region": "Santa Cruz Mountains, CA",
@@ -182,7 +182,7 @@
     "price": 25
   },
   {
-    "producer": "MacRostie",
+    "producer": "MacRostie Winery",
     "name": "Blanc de Blancs",
     "vintage": 2022,
     "type": "sparkling",
@@ -193,7 +193,7 @@
     "price": 55
   },
   {
-    "producer": "MacRostie",
+    "producer": "MacRostie Winery",
     "name": "Blanc de Noirs",
     "vintage": 2022,
     "type": "sparkling",
@@ -205,7 +205,7 @@
     "price": 55
   },
   {
-    "producer": "MacRostie",
+    "producer": "MacRostie Winery",
     "name": "Brut Rosé",
     "vintage": 2022,
     "type": "sparkling",
