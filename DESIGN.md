@@ -147,4 +147,5 @@
 ## Changelog
 
 - 2026-12-04: Replaced the shelf-rack design with the typeset wine list (approved preview `list2`). Added price per bottle in details and the value of shown bottles in the sticky bar, offline support (service worker, manifest, 🍷 app icon (kept from the original site)), `quiet` color token for small captions.
+- 2026-12-04: Added drink-soon marks (gold italic note on the row, text not just color) and a "N to drink soon" filter in the summary line, shown only when a wine is due; an "Edit the list" link to the GitHub editor at the foot of the page. Data: full winery names, Picchetti regions corrected from the winery's pages, drinkBy from the wineries' stated aging potential.
 - Earlier: shelf rack with chalk tags (rejected, along with label wall, honeycomb, tonight-picker, mosaic, vintage grid and crossfilter-chart prototypes).

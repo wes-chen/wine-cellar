@@ -14,7 +14,7 @@ Design decisions live in `DESIGN.md`.
 
 ## Updating
 
-Edit `wines.json` and push (or edit it right on github.com). Each wine is one object:
+Edit `wines.json` and push, or tap **Edit the list** at the bottom of the page to edit it on github.com from your phone. Each wine is one object:
 
 | Field | Example | Notes |
 |---|---|---|
@@ -26,7 +26,7 @@ Edit `wines.json` and push (or edit it right on github.com). Each wine is one ob
 | `region` | `"Santa Cruz Mountains"` | |
 | `quantity` | `2` | set to `0` (or delete the entry) when it's gone |
 | `location` | `"Rack A"` | where it's stored |
-| `drinkFrom` / `drinkBy` | `2025` / `2035` | drinking window. `drinkBy` shows as "drink by 2035" in the wine's details; `drinkFrom` is kept for your records and not shown |
+| `drinkFrom` / `drinkBy` | `2025` / `2035` | drinking window. `drinkBy` shows as "drink by X" in a wine's details; a wine whose `drinkBy` is this year or next is marked "drink soon" (earlier: "past its window"), and the summary line gets a "N to drink soon" filter. `drinkFrom` isn't shown yet |
 | `price` | `65` | per bottle, in dollars (cents are fine). Shows as "$65 a bottle" in the wine's details, and the bar at the top adds up price × quantity for the bottles shown: "33 bottles · $1,240". If only some of them have a price it says so: "$1,067 for 20 priced". Leave it out if you don't know it; with no prices at all, nothing about money appears |
 | `notes` | `"Gift from Sam"` | |
 | `url` | `"https://www.picchetti.com/product?productid=…"` | the wine's page in the winery's shop, or the winery's home page if there isn't one. A url used by one wine shows as "listing"; one shared by several of a producer's wines shows as "site", and wines with no url borrow it |

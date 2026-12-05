@@ -84,6 +84,12 @@
   .line .nm { flex: none; max-width: 70%; }
   .line .v { font-variant-numeric: oldstyle-nums; }
   .line .alt { font-style: italic; color: var(--muted); font-size: 15px; }
+  .line .due { font-style: italic; color: var(--accent); font-size: 14px; margin-left: 8px; white-space: nowrap; }
+  .line .due:empty { display: none; }
+  .carte .due-f { font-style: italic; }
+  .edit { text-align: center; font-size: 14px; color: var(--muted); margin: 56px 0 0; }
+  .edit a { color: var(--fg); text-decoration: underline 1px var(--rule); text-underline-offset: 4px; padding: 8px 2px; }
+  @media (hover: hover) { .edit a:hover { color: var(--accent); } }
   .line .dots { flex: 1; border-bottom: 1px dotted var(--rule); transform: translateY(-5px); min-width: 16px; }
   .line .n { font-variant-numeric: lining-nums tabular-nums; min-width: 1.1em; text-align: right; }
   .line .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms var(--ease); }
@@ -133,6 +139,7 @@
     <button data-by="region" aria-pressed="false">region</button> ·
     <button data-by="vintage" aria-pressed="false">vintage</button></p>
   <div id="list"></div>
+  <p class="edit"><a href="https://github.com/wes-chen/wine-cellar/edit/main/wines.json" target="_blank" rel="noopener">Edit the list</a> on GitHub</p>
 </main>
 <script>
 /* ---------- small helpers ---------- */
@@ -179,6 +186,10 @@ function flip(mutate, sel = "[data-flip]", dur = 450) {
 const REPO = "wes-chen/wine-cellar";   // for the "as of" date: last commit that touched wines.json
 const PLURAL = { red: "Reds", white: "Whites", "rosé": "Rosé", sparkling: "Sparkling", orange: "Orange", dessert: "Dessert", fortified: "Fortified" };
 const place = w => (w.region || "").replace(/,\s*[A-Z]{2}$/, "");
+// Drink-by: "past" once the year has gone by, "soon" this year or next.
+const NOW = new Date().getFullYear();
+const dueOf = w => { const d = parseInt(w.drinkBy, 10); return !d ? "" : d < NOW ? "past" : d <= NOW + 1 ? "soon" : ""; };
+const DUE_TEXT = { soon: "drink soon", past: "past its window" };
 // Every fact you can tap. Each returns the value used for matching and display.
 const DIM = {
   type: w => typeOf(w),
@@ -186,8 +197,9 @@ const DIM = {
   grape: w => w.grape || "",
   region: w => place(w),
   vintage: w => String(vint(w)),
+  soon: w => dueOf(w) ? "yes" : "",
 };
-const LABEL = (d, v) => d === "type" ? (PLURAL[v] || cap(v)) : v;
+const LABEL = (d, v) => d === "type" ? (PLURAL[v] || cap(v)) : d === "soon" ? "Drink soon" : v;
 const BYS = ["type", "producer", "region", "vintage"];
 let wines = [], by = "type", q = "", pick = {}, open = null;
 
@@ -266,7 +278,7 @@ function lineHTML(is) {
         return `<span class="vy" data-i="${i}">${tok("vintage", String(vint(x)), yearText(x))} <span class="c">${[`×${qty(x)}`, priceText(x), x.drinkBy && `drink by ${x.drinkBy}`].filter(Boolean).map(esc).join(" · ")}</span>${linksHTML(x)}</span>`; }).join("")}</span>`
     : [plural(qty(w), "bottle") + " on hand", priceText(w), w.drinkBy && `drink by ${w.drinkBy}`, w.notes].filter(Boolean).map(esc).join(" · ");
   return `<div class="line${many ? " vert" : ""}" data-is="${is.join(",")}" data-flip="${key}">
-    <button class="row" aria-expanded="false"><span class="nm">${esc(label(w))} <span class="v">${many ? "" : vint(w)}</span>${alt}</span><span class="dots"></span><span class="n"></span></button>
+    <button class="row" aria-expanded="false"><span class="nm">${esc(label(w))} <span class="v">${many ? "" : vint(w)}</span>${alt}<span class="due"></span></span><span class="dots"></span><span class="n"></span></button>
     <div class="more"><div><p class="facts">${facts}<br>${extra}${many ? "" : linksHTML(w)}</p></div></div></div>`;
 }
 
@@ -296,6 +308,8 @@ function update() {
     const n = sum(hits.map(i => wines[i]));
     l.dataset.n = n; l.classList.toggle("gone", !hits.length);
     l.querySelector(".n").textContent = n;
+    const due = hits.map(i => dueOf(wines[i])).sort().find(Boolean) || "";   // "past" sorts before "soon"
+    l.querySelector(".due").textContent = DUE_TEXT[due] || "";
     if (l.classList.contains("vert")) {
       l.querySelector(".v").textContent = hits.map(i => vint(wines[i])).join(" · ");
       l.querySelectorAll(".vy").forEach(v => v.classList.toggle("gone", !hits.includes(+v.dataset.i)));
@@ -318,7 +332,10 @@ function update() {
   $("carte").innerHTML = types.map(([t, idx], n) => {
     const hit = sum(idx.map(i => wines[i]).filter(w => passes(w, "type")));
     return `${n ? '<span class="sep">·</span>' : ""}<button data-d="type" data-v="${t}" class="${pick.type === t ? "on" : ""} ${hit ? "" : "zero"}" aria-pressed="${pick.type === t}"><b>${hit}</b> ${esc(PLURAL[t] || cap(t))}</button>`;
-  }).join("");
+  }).join("") + (wines.some(dueOf) ? (() => {
+    const hit = sum(wines.filter(w => dueOf(w) && passes(w, "soon")));
+    return `<span class="sep">·</span><button data-d="soon" data-v="yes" class="due-f ${pick.soon ? "on" : ""} ${hit ? "" : "zero"}" aria-pressed="${!!pick.soon}"><b>${hit}</b> to drink soon</button>`;
+  })() : "");
 
   // year strip
   const ys = wines.filter(w => w.vintage).map(w => w.vintage);
