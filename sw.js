@@ -2,13 +2,33 @@
 // - wines.json: network first (edits show up right away), the last copy we saw when offline.
 // - App shell: served from the cache, refreshed in the background. Bump VERSION whenever a
 //   shell file changes so old caches are dropped.
-const VERSION = "v8";
+// - Install also saves wines.json and the fonts, so the very first visit already works offline
+//   (on that visit the page fetched them before this worker was running).
+const VERSION = "v9";
 const SHELL = `shell-${VERSION}`, DATA = "data", FONTS = "fonts";
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES))
+    .then(() => Promise.all([saveWines(), saveFonts()]))
+    .then(() => self.skipWaiting()));
 });
+
+const saveWines = () => fetch("wines.json", { cache: "no-store" })
+  .then(res => res.ok && caches.open(DATA).then(c => c.put("wines.json", res))).catch(() => {});
+
+// The font stylesheet named in index.html, plus its Latin font files. Best effort: a failure
+// here just means the fonts get saved on a later visit instead.
+const saveFonts = () => caches.match("index.html", { cacheName: SHELL }).then(r => r.text()).then(async html => {
+  const css = html.match(/href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"/)?.[1].replace(/&amp;/g, "&");
+  if (!css) return;
+  const c = await caches.open(FONTS), res = await fetch(css);
+  if (!res.ok) return;
+  const text = await res.clone().text();
+  await c.put(css, res);
+  const files = [...text.matchAll(/\/\* latin \*\/[^}]*?url\((https:[^)]+)\)/g)].map(m => m[1]);
+  await Promise.all(files.map(f => fetch(f).then(r => r.ok && c.put(f, r))));
+}).catch(() => {});
 
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
@@ -29,7 +49,7 @@ self.addEventListener("fetch", e => {
   }
 
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(caches.open(FONTS).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+    e.respondWith(caches.open(FONTS).then(c => c.match(req, { ignoreVary: true }).then(hit => hit || fetch(req).then(res => {
       if (res.ok || res.type === "opaque") c.put(req, res.clone());
       return res;
     }))));
