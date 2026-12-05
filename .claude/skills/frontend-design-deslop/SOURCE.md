@@ -1,0 +1,1 @@
+Vendored from https://github.com/samber/cc-skills/tree/e5d716ee487337a59875121469094e8fa0e84fbe/skills/frontend-design-deslop (MIT, see LICENSE). evals/ omitted.
