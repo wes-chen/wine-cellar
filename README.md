@@ -36,7 +36,7 @@ Every field is optional except `producer`.
 
 ## Where it's from
 
-At the foot of the list, a map of Washington, Oregon and California puts a dot on each region your wines come from, sized by bottles; tap a dot or its name to filter the list. The page knows the coordinates of the common West Coast regions (`REGION_AT` in `index.html`). A region it doesn't know is listed under the map as "Elsewhere" and still filters; to put it on the map, add it to `REGION_AT` as `"name": [latitude, longitude]`.
+At the foot of the list, a map of Washington, Oregon and California puts a dot on each region your wines come from, sized by bottles; tap a dot or its name to filter the list. The map shows only the states you have bottles from, so it zooms in on California when that's all there is. The page knows the coordinates of the common West Coast regions (`REGION_AT` in `index.html`). A region it doesn't know is listed under the map as "Elsewhere" and still filters; to put it on the map, add it to `REGION_AT` as `"name": [latitude, longitude]`.
 
 ## Printing
 

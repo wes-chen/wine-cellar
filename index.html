@@ -144,7 +144,7 @@
   /* Where it's from: state outlines, a dot per region (sized by bottles), labels on the right */
   .where { margin: 44px 0 0; }
   .foot-h { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .3em; margin: 0 0 12px; }
-  #map { display: block; width: 100%; max-width: 400px; margin: 0 auto; overflow: visible; }
+  #map { display: block; width: 100%; max-width: 420px; margin: 0 auto; overflow: visible; }
   #map .st { fill: var(--surface); stroke: var(--rule); stroke-width: .8; stroke-linejoin: round; }
   #map .ab { fill: var(--faint); font-size: 11px; letter-spacing: .2em; }
   #map .pin { cursor: pointer; outline: none; transition: opacity 200ms; }
@@ -383,21 +383,35 @@ function drawMap() {
   const all = groupBy(wines.map((_, i) => i), place).filter(([r]) => r);
   const on = all.filter(([r]) => REGION_AT[r.toLowerCase()]), off = all.filter(([r]) => !REGION_AT[r.toLowerCase()]);
   $("where").hidden = !all.length;
+  // Only the states that have bottles are drawn (Oregon too when both its neighbours are), scaled to fit
+  const ORDER = ["Washington", "Oregon", "California"];
+  const stateOf = ([lat]) => lat < 42 ? "California" : lat < 45.9 ? "Oregon" : "Washington";
+  const has = ORDER.map(st => on.some(([r]) => stateOf(REGION_AT[r.toLowerCase()]) === st));
+  const shown = has.includes(true) ? ORDER.slice(has.indexOf(true), has.lastIndexOf(true) + 1) : ORDER;
+  const nums = shown.flatMap(st => STATES[st].match(/-?[\d.]+/g).map(Number));
+  const xs = nums.filter((_, i) => i % 2 === 0), ys = nums.filter((_, i) => i % 2 === 1);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), PAD = 8;
+  const k = Math.min(330 / (Math.max(...ys) - y0), 200 / (Math.max(...xs) - x0));
+  const T = ([x, y]) => [PAD + (x - x0) * k, PAD + (y - y0) * k];
+  const W = PAD + (Math.max(...xs) - x0) * k;
   // labels sit in a column to the right, as near their dot's height as spacing allows
-  const pins = on.map(([r, idx]) => { const [x, y] = mapXY(REGION_AT[r.toLowerCase()]); return { r, idx, x, y, n: sum(idx.map(i => wines[i])) }; }).sort((a, b) => a.y - b.y);
-  const GAP = 22, TOP = 10, BOT = 330, LX = 196;
-  pins.forEach((p, i) => p.ly = Math.max(p.y, i ? pins[i - 1].ly + GAP : TOP));
+  const pins = on.map(([r, idx]) => { const [x, y] = T(mapXY(REGION_AT[r.toLowerCase()])); return { r, idx, x, y, n: sum(idx.map(i => wines[i])) }; }).sort((a, b) => a.y - b.y);
+  const GAP = 22, TOP = 14, LX = W + 34, LW = 172;
+  const H = Math.max(2 * PAD + (Math.max(...ys) - y0) * k, TOP + (pins.length - 1) * GAP + 10), BOT = H - 6;
+  pins.forEach((p, i) => p.ly = Math.max(p.y + 4, i ? pins[i - 1].ly + GAP : TOP));
   for (let i = pins.length - 1; i >= 0; i--) pins[i].ly = Math.min(pins[i].ly, i < pins.length - 1 ? pins[i + 1].ly - GAP : BOT);
-  const at = (lat, lon, t) => { const [x, y] = mapXY([lat, lon]); return `<text class="ab" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle">${t}</text>`; };
-  $("map").setAttribute("viewBox", "0 0 370 340");
-  $("map").innerHTML = Object.values(STATES).map(d => `<path class="st" d="${d}"/>`).join("")
-    + at(47.3, -120.4, "WA") + at(43.9, -120.4, "OR") + at(36.9, -118.6, "CA")
+  const ABBR = { Washington: [47.3, -120.4, "WA"], Oregon: [43.9, -120.4, "OR"], California: [36.9, -118.6, "CA"] };
+  const at = st => { const [lat, lon, t] = ABBR[st], [x, y] = T(mapXY([lat, lon])); return `<text class="ab" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle">${t}</text>`; };
+  $("map").setAttribute("viewBox", `0 0 ${(LX + LW).toFixed(0)} ${H.toFixed(0)}`);
+  $("map").innerHTML = `<g transform="translate(${(PAD - x0 * k).toFixed(2)} ${(PAD - y0 * k).toFixed(2)}) scale(${k.toFixed(4)})">`
+    + shown.map(st => `<path class="st" vector-effect="non-scaling-stroke" d="${STATES[st]}"/>`).join("") + `</g>`
+    + shown.map(at).join("")
     + [...pins].sort((a, b) => b.n - a.n).map(p => { const r = 2 + 1.15 * Math.sqrt(p.n);   // big dots first, so small ones stay on top
       return `<g class="pin" data-d="region" data-v="${esc(p.r)}" role="button" tabindex="0">
-        <rect class="hit" x="${LX - 6}" y="${(p.ly - 14).toFixed(1)}" width="${370 - LX + 6}" height="${GAP - 1}"/><circle class="hit" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12"/>
-        <path class="lead" d="M${(p.x + r + 2).toFixed(1)} ${p.y.toFixed(1)}L${LX - 26} ${p.ly.toFixed(1) - 4}H${LX - 6}"/>
+        <rect class="hit" x="${(LX - 6).toFixed(1)}" y="${(p.ly - 14).toFixed(1)}" width="${LW + 6}" height="${GAP - 1}"/><circle class="hit" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12"/>
+        <path class="lead" d="M${(p.x + r + 2).toFixed(1)} ${p.y.toFixed(1)}L${(LX - 26).toFixed(1)} ${(p.ly - 4).toFixed(1)}H${(LX - 6).toFixed(1)}"/>
         <circle class="dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}"/>
-        <text class="lab" x="${LX}" y="${p.ly.toFixed(1)}">${esc(p.r)} <tspan class="n"></tspan></text></g>`; }).join("");
+        <text class="lab" x="${LX.toFixed(1)}" y="${p.ly.toFixed(1)}">${esc(p.r)} <tspan class="n"></tspan></text></g>`; }).join("");
   $("elsewhere").innerHTML = off.length ? "Elsewhere: " + off.map(([r]) => `<button data-d="region" data-v="${esc(r)}">${esc(r)} <span class="n"></span></button>`).join(" · ") : "";
 }
 function updateMap() {
