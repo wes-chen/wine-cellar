@@ -1,0 +1,23 @@
+# Checks wines.json on every change, including edits made on github.com.
+# A mistake shows as a red ✗ on the commit, with the line, and GitHub emails you.
+name: Check wines.json
+
+on:
+  push:
+    paths: ["wines.json", ".github/scripts/validate-wines.mjs", ".github/workflows/validate.yml"]
+  pull_request:
+    paths: ["wines.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/validate-wines.mjs wines.json

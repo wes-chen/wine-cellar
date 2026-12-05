@@ -1,0 +1,39 @@
+# Once a month, checks every link in wines.json. Dead links go into an issue titled
+# "Dead links in wines.json" (opened or updated); when they're all fixed, the issue is closed.
+name: Check wine links
+
+on:
+  schedule:
+    - cron: "0 16 1 * *"   # the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check links
+        id: check
+        env:
+          REPORT: link-report.md
+        run: |
+          if node .github/scripts/check-links.mjs wines.json; then echo "dead=false" >> "$GITHUB_OUTPUT"; else echo "dead=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEAD: ${{ steps.check.outputs.dead }}
+        run: |
+          title="Dead links in wines.json"
+          num=$(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if [ "$DEAD" = "true" ]; then
+            if [ -n "$num" ]; then gh issue edit "$num" --body-file link-report.md; else gh issue create --title "$title" --body-file link-report.md; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All links work again."
+          fi

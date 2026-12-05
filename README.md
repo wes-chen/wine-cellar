@@ -34,6 +34,11 @@ Edit `wines.json` and push, or tap **Edit the list** at the bottom of the page t
 
 Every field is optional except `producer`.
 
+## Checks
+
+- **Every change to `wines.json`** (including edits on github.com) is checked by a GitHub Action: it must be valid JSON, use the fields above, and have sensible values (a real type, numbers without quotes or `$`, full links). A mistake shows as a red ✗ on the commit with the line number, and GitHub emails you. Run it yourself with `node .github/scripts/validate-wines.mjs`.
+- **On the 1st of each month** every link is checked. Dead ones are listed in an issue titled "Dead links in wines.json", which closes itself once they're fixed. Shop pages go first, when a vintage sells out; the winery's home page is a good replacement. Some sites block automated visits (CellarTracker, and MacRostie's shop pages are built by JavaScript), so those are reported as "couldn't check", never as dead. Run it any time from the repo's Actions tab ("Check wine links" → Run workflow), or with `node .github/scripts/check-links.mjs`.
+
 ## Preview locally
 
 ```bash
