@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wine Cellar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍷</text></svg>">
+<style>
+  :root {
+    --bg: #faf7f5; --card: #fff; --text: #2a2024; --muted: #7a6c70; --line: #e8dfe0;
+    --accent: #7b1e3a;
+    --red: #8e1b3a; --white: #d9b84a; --rose: #e48aa0; --sparkling: #b7c4cf;
+    --dessert: #c27a2c; --orange: #e08a3c; --fortified: #5b2a1a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17131a; --card: #221c24; --text: #f1e9ec; --muted: #a8999e; --line: #3a3036; --accent: #e07a95; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-family: Georgia, serif; font-weight: 400; font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; }
+  .stat b { display: block; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: .8rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .controls input, .controls select { font: inherit; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text); }
+  .controls input { flex: 1 1 220px; }
+  .list { display: grid; gap: 10px; }
+  .wine { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--swatch);
+    border-radius: 10px; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .wine h2 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  .wine .meta { color: var(--muted); font-size: .9rem; }
+  .wine .notes { grid-column: 1 / -1; font-size: .9rem; font-style: italic; }
+  .qty { text-align: right; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .qty small { display: block; font-size: .75rem; color: var(--muted); }
+  .badge { display: inline-block; font-size: .75rem; padding: 1px 8px; border-radius: 99px;
+    border: 1px solid var(--line); margin-right: 4px; }
+  .badge.ready { border-color: #3c8a4f; color: #3c8a4f; }
+  .badge.soon { border-color: var(--muted); }
+  .badge.past { border-color: #c0392b; color: #c0392b; }
+  .empty { color: var(--muted); text-align: center; padding: 40px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wine Cellar</h1>
+  <p class="sub">What's on hand right now.</p>
+  <div class="stats" id="stats"></div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search producer, grape, region, notes…">
+    <select id="type"><option value="">All types</option></select>
+    <select id="sort">
+      <option value="producer">Sort: producer</option>
+      <option value="drinkBy">Sort: drink soonest</option>
+      <option value="vintage">Sort: vintage (oldest)</option>
+      <option value="quantity">Sort: most bottles</option>
+      <option value="price">Sort: price (high)</option>
+    </select>
+  </div>
+  <div class="list" id="list"></div>
+</main>
+<script>
+const SWATCH = { red: "--red", white: "--white", "rosé": "--rose", rose: "--rose", sparkling: "--sparkling",
+  dessert: "--dessert", orange: "--orange", fortified: "--fortified" };
+const year = new Date().getFullYear();
+let wines = [];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function windowBadge(w) {
+  if (!w.drinkFrom && !w.drinkBy) return "";
+  if (w.drinkBy && year > w.drinkBy) return `<span class="badge past">past window (${w.drinkBy})</span>`;
+  if (w.drinkFrom && year < w.drinkFrom) return `<span class="badge soon">hold until ${w.drinkFrom}</span>`;
+  return `<span class="badge ready">ready${w.drinkBy ? ` · by ${w.drinkBy}` : ""}</span>`;
+}
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const type = document.getElementById("type").value;
+  const sort = document.getElementById("sort").value;
+
+  const shown = wines
+    .filter(w => (w.quantity ?? 1) > 0)
+    .filter(w => !type || (w.type || "").toLowerCase() === type)
+    .filter(w => !q || [w.producer, w.name, w.grape, w.region, w.location, w.notes, w.vintage]
+      .join(" ").toLowerCase().includes(q))
+    .sort((a, b) => {
+      if (sort === "producer") return (a.producer || "").localeCompare(b.producer || "")
+        || (a.name || "").localeCompare(b.name || "") || (a.vintage || 0) - (b.vintage || 0);
+      if (sort === "vintage") return (a.vintage || 9999) - (b.vintage || 9999);
+      if (sort === "quantity") return (b.quantity || 0) - (a.quantity || 0);
+      if (sort === "price") return (b.price || 0) - (a.price || 0);
+      return (a.drinkBy || 9999) - (b.drinkBy || 9999);
+    });
+
+  document.getElementById("list").innerHTML = shown.length ? shown.map(w => `
+    <article class="wine" style="--swatch: var(${SWATCH[(w.type || "").toLowerCase()] || "--line"})">
+      <div>
+        <h2>${esc(w.producer)}${w.name ? " — " + esc(w.name) : ""} ${w.vintage ? esc(w.vintage) : "NV"}</h2>
+        <div class="meta">${[w.grape, w.region, w.location && "📍 " + w.location, w.price && "$" + w.price]
+          .filter(Boolean).map(esc).join(" · ")}</div>
+        <div>${w.type ? `<span class="badge">${esc(w.type)}</span>` : ""}${windowBadge(w)}</div>
+      </div>
+      <div class="qty">${esc(w.quantity ?? 1)}<small>bottle${(w.quantity ?? 1) === 1 ? "" : "s"}</small></div>
+      ${w.notes ? `<div class="notes">${esc(w.notes)}</div>` : ""}
+    </article>`).join("") : `<p class="empty">No wines match.</p>`;
+}
+
+function renderStats() {
+  const inStock = wines.filter(w => (w.quantity ?? 1) > 0);
+  const bottles = inStock.reduce((n, w) => n + (w.quantity ?? 1), 0);
+  const value = inStock.reduce((n, w) => n + (w.price || 0) * (w.quantity ?? 1), 0);
+  const ready = inStock.filter(w => (!w.drinkFrom || year >= w.drinkFrom) && (!w.drinkBy || year <= w.drinkBy))
+    .reduce((n, w) => n + (w.quantity ?? 1), 0);
+  const stats = [[bottles, "bottles"], [inStock.length, "wines"], [ready, "ready to drink"]];
+  if (value) stats.push(["$" + value.toLocaleString(), "est. value"]);
+  document.getElementById("stats").innerHTML = stats
+    .map(([n, label]) => `<div class="stat"><b>${n}</b><span>${label}</span></div>`).join("");
+
+  const types = [...new Set(inStock.map(w => (w.type || "").toLowerCase()).filter(Boolean))].sort();
+  document.getElementById("type").innerHTML = `<option value="">All types</option>` +
+    types.map(t => `<option value="${esc(t)}">${esc(t[0].toUpperCase() + t.slice(1))}</option>`).join("");
+}
+
+fetch("wines.json", { cache: "no-store" })
+  .then(r => r.json())
+  .then(data => { wines = data; renderStats(); render(); })
+  .catch(err => { document.getElementById("list").innerHTML = `<p class="empty">Couldn't load wines.json: ${esc(err.message)}</p>`; });
+
+["q", "type", "sort"].forEach(id => document.getElementById(id).addEventListener("input", render));
+</script>
+</body>
+</html>

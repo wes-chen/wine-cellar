@@ -1,0 +1,184 @@
+[
+  {
+    "producer": "Eroica",
+    "name": "XLC Dry Riesling",
+    "vintage": 2020,
+    "type": "white",
+    "grape": "Riesling",
+    "region": "Columbia Valley, WA",
+    "quantity": 2
+  },
+  {
+    "producer": "Castle",
+    "name": "Cabernet Sauvignon",
+    "vintage": 2018,
+    "type": "red",
+    "grape": "Cabernet Sauvignon",
+    "quantity": 1
+  },
+  {
+    "producer": "Picchetti",
+    "name": "Merlot",
+    "vintage": 2023,
+    "type": "red",
+    "grape": "Merlot",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Picchetti",
+    "name": "Malbec",
+    "vintage": 2022,
+    "type": "red",
+    "grape": "Malbec",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Picchetti",
+    "name": "Sangiovese",
+    "vintage": 2023,
+    "type": "red",
+    "grape": "Sangiovese",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Picchetti",
+    "name": "Syrah",
+    "vintage": 2023,
+    "type": "red",
+    "grape": "Syrah",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Picchetti",
+    "name": "Zinfandel",
+    "vintage": 2022,
+    "type": "red",
+    "grape": "Zinfandel",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Picchetti",
+    "name": "Malbec",
+    "vintage": 2021,
+    "type": "red",
+    "grape": "Malbec",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Picchetti",
+    "name": "Malbec",
+    "vintage": 2019,
+    "type": "red",
+    "grape": "Malbec",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Picchetti",
+    "name": "Cinsault",
+    "vintage": 2023,
+    "type": "red",
+    "grape": "Cinsault",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Picchetti",
+    "name": "Cabernet Sauvignon",
+    "vintage": 2023,
+    "type": "red",
+    "grape": "Cabernet Sauvignon",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Picchetti",
+    "name": "Brothers",
+    "vintage": 2023,
+    "type": "red",
+    "grape": "Red blend",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Vidovich",
+    "name": "Rosé",
+    "vintage": 2025,
+    "type": "rosé",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 2
+  },
+  {
+    "producer": "Vidovich",
+    "name": "Pinot Noir",
+    "vintage": 2024,
+    "type": "red",
+    "grape": "Pinot Noir",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Vidovich",
+    "name": "Chardonnay",
+    "vintage": 2025,
+    "type": "white",
+    "grape": "Chardonnay",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "Vidovich",
+    "name": "Solera",
+    "type": "fortified",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1
+  },
+  {
+    "producer": "MacRostie",
+    "name": "Blanc de Blancs",
+    "vintage": 2022,
+    "type": "sparkling",
+    "grape": "Chardonnay",
+    "region": "Sonoma, CA",
+    "quantity": 4
+  },
+  {
+    "producer": "MacRostie",
+    "name": "Blanc de Noirs",
+    "vintage": 2022,
+    "type": "sparkling",
+    "grape": "Pinot Noir",
+    "region": "Sonoma, CA",
+    "quantity": 4
+  },
+  {
+    "producer": "MacRostie",
+    "name": "Brut Rosé",
+    "vintage": 2022,
+    "type": "sparkling",
+    "region": "Sonoma, CA",
+    "quantity": 4
+  },
+  {
+    "producer": "Kirigin Cellars",
+    "name": "Grand Cuvée",
+    "type": "red",
+    "region": "Santa Clara Valley, CA",
+    "quantity": 2
+  },
+  {
+    "producer": "Kirigin Cellars",
+    "name": "Tempranillo",
+    "vintage": 2022,
+    "type": "red",
+    "grape": "Tempranillo",
+    "region": "Santa Clara Valley, CA",
+    "quantity": 1
+  }
+]
