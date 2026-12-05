@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wine List</title>
 <meta name="description" content="What's in the cellar.">
+<!-- link previews (iMessage, WhatsApp, Slack…); og.png is 1200×630 and has no counts, so it never goes stale -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wes-chen.github.io/wine-cellar/">
+<meta property="og:title" content="Wine List">
+<meta property="og:description" content="What's in the house cellar.">
+<meta property="og:image" content="https://wes-chen.github.io/wine-cellar/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The house cellar: Wine List">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1e0f0f">
 <meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.webmanifest">
@@ -92,7 +102,6 @@
   .total .val { font-variant-numeric: lining-nums tabular-nums; }
   .total:empty { display: none; }
   .opened { margin: 44px 0 0; }
-  .opened h2 { color: var(--muted); font-size: 13px; letter-spacing: .3em; margin-bottom: 8px; }
   .opened ol { list-style: none; margin: 0; padding: 0; }
   .opened li { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; font-size: 16px; }
   .opened li small { font-style: italic; color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -132,6 +141,29 @@
   .arr button { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 8px 1px; }
   .arr button[aria-pressed="true"] { color: var(--fg); font-style: italic; text-decoration: underline 1px var(--accent); text-underline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { .line .more { transition: none; } }
+  /* Where it's from: state outlines, a dot per region (sized by bottles), labels on the right */
+  .where { margin: 44px 0 0; }
+  .foot-h { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .3em; margin: 0 0 12px; }
+  #map { display: block; width: 100%; max-width: 400px; margin: 0 auto; overflow: visible; }
+  #map .st { fill: var(--surface); stroke: var(--rule); stroke-width: .8; stroke-linejoin: round; }
+  #map .ab { fill: var(--faint); font-size: 11px; letter-spacing: .2em; }
+  #map .pin { cursor: pointer; outline: none; transition: opacity 200ms; }
+  #map .hit { fill: transparent; }
+  #map .lead { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 1 2.5; fill: none; }
+  #map .dot { fill: var(--fg); fill-opacity: .85; stroke: var(--bg); stroke-width: 1.5; transition: fill 200ms; }
+  #map .lab { fill: var(--fg); font-size: 14px; }
+  #map .lab .n { fill: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
+  #map .pin.on .dot, #map .pin.on .lab { fill: var(--accent); }
+  #map .pin.on .lab .n { fill: var(--accent); }
+  #map .pin.zero { opacity: .55; }
+  #map .pin:focus-visible .hit { stroke: var(--accent); stroke-width: 2; rx: 2; }
+  @media (hover: hover) { #map .pin:hover .lab { fill: var(--accent); } }
+  .elsewhere { text-align: center; font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+  .elsewhere:empty { display: none; }
+  .elsewhere button { background: none; border: 0; padding: 6px 4px; color: var(--fg); cursor: pointer; }
+  .elsewhere button.on { color: var(--accent); }
+  .elsewhere button span { color: var(--muted); }
+
   /* Printed: the list as a two-column menu on white paper (kept last so it overrides the screen rules). It prints what's shown, so filter first
      to print just the reds. Controls, the vintage chart, links and the money total stay off paper. */
   @media print {
@@ -142,7 +174,7 @@
     main { max-width: none; padding: 0; }
     #list { max-width: 120mm; margin: 7mm auto 0; padding: 0 1.5mm; }   /* one style showing: a centered column */
     #list:has(> section:not(.gone) ~ section:not(.gone)) { max-width: none; columns: 2; column-gap: 12mm; column-rule: 1px solid var(--rule); }
-    .carte, .years, .cap, .now, .arr, .total, .opened, .edit, .line .more, .line .due, .orn { display: none !important; }
+    .carte, .years, .cap, .now, .arr, .total, .where, .opened, .edit, .line .more, .line .due, .orn { display: none !important; }
     .mast { margin-bottom: 4mm; }
     .mast h1 { font-size: 30pt; margin: 2mm 0 1mm; }
     .mast .house, .mast .date { color: var(--muted); }
@@ -182,7 +214,8 @@
     <button data-by="vintage" aria-pressed="false">vintage</button></p>
   <div id="list"></div>
   <div class="total" id="total" aria-live="polite"></div>
-  <div class="opened" id="opened" role="region" hidden aria-labelledby="opened-h"><h2 id="opened-h">Recently opened</h2><ol id="opened-list"></ol></div>
+  <div class="where" id="where" role="region" aria-labelledby="where-h" hidden><h2 class="foot-h" id="where-h">Where it’s from</h2><svg id="map" role="group" aria-label="Regions on a map of Washington, Oregon and California"></svg><p class="elsewhere" id="elsewhere"></p></div>
+  <div class="opened" id="opened" role="region" hidden aria-labelledby="opened-h"><h2 class="foot-h" id="opened-h">Recently opened</h2><ol id="opened-list"></ol></div>
   <p class="edit"><a href="https://github.com/wes-chen/wine-cellar/edit/main/wines.json" target="_blank" rel="noopener">Edit the list</a> on GitHub · <button type="button" class="print" id="print">Print it</button></p>
 </main>
 <script>
@@ -325,6 +358,58 @@ async function recentlyOpened() {
   $("opened-list").innerHTML = rows.map(([d, name, v, prod, n]) => `<li><span class="nm">${esc(name)} ${esc(String(v))}${n > 1 ? ` ×${n}` : ""}</span><small>${esc(prod)}</small><span class="dots"></span><span class="when">${esc(new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric" }))}</span></li>`).join("");
 }
 
+/* ---------- where it's from: a map of the West Coast ---------- */
+// State outlines: US Census boundaries (public domain), projected (equirectangular at 40.75°N,
+// 20 units a degree) and simplified. Regions not in REGION_AT, or off this map, are listed
+// under it as "elsewhere"; add a region here as [latitude, longitude] to put it on the map.
+const STATES = {"California": "M25.3 141.9L74.2 142.1L74.2 202.0L112.1 237.6L155.5 282.0L155.5 284.5L160.1 293.0L163.1 295.9L158.9 299.8L157.0 303.3L157.2 311.0L154.1 313.9L155.1 321.3L157.2 321.4L158.0 325.1L157.2 326.9L117.8 331.3L116.0 328.6L114.7 319.5L112.6 316.0L101.8 306.7L100.6 307.9L98.3 307.2L98.6 305.2L96.0 301.1L92.4 302.0L86.1 299.1L85.2 296.7L80.9 293.7L76.1 293.8L72.1 292.5L67.1 293.0L64.4 290.4L64.7 280.0L60.7 277.0L60.5 273.0L59.0 272.8L54.8 268.5L48.2 258.1L45.5 255.7L44.9 249.2L46.1 249.8L47.2 245.9L45.0 242.4L42.3 242.9L37.6 237.2L37.9 234.8L36.1 231.6L36.1 226.3L38.9 226.3L37.8 219.0L36.5 219.8L36.3 223.4L33.3 224.1L29.7 221.4L29.2 216.7L26.8 213.0L23.8 210.7L17.6 202.9L18.4 201.4L16.3 194.7L17.2 190.9L15.9 185.4L12.0 179.9L8.2 176.8L7.4 173.2L11.2 164.4L12.6 153.2L11.4 147.7L9.7 146.4L10.4 142.0Z", "Oregon": "M25.6 58.5L27.0 58.3L30.2 60.4L31.6 62.8L32.4 68.8L40.2 71.0L46.8 67.8L51.0 67.5L55.8 68.6L56.3 69.9L64.6 67.1L66.6 68.0L71.1 67.5L74.8 65.5L87.5 63.3L89.6 62.0L120.9 62.1L123.0 65.5L126.6 67.0L127.8 69.7L122.0 81.5L122.3 83.4L120.7 86.3L119.1 87.0L116.0 94.1L117.1 96.9L120.0 97.2L121.3 98.8L119.3 105.4L119.3 142.0L10.4 142.0L8.2 139.7L7.3 128.7L5.3 125.2L11.1 105.8L14.0 79.1L14.5 68.8L13.7 63.1L14.5 59.7L20.5 56.8L23.2 59.1Z", "Washington": "M119.2 2.0L118.9 55.1L120.8 58.6L120.9 62.1L89.6 62.0L87.5 63.3L74.8 65.5L71.1 67.5L66.6 68.0L64.6 67.1L56.3 69.9L55.8 68.6L51.0 67.5L46.8 67.8L40.2 71.0L32.4 68.8L31.6 62.8L30.2 60.4L27.0 58.3L23.2 59.1L20.5 56.8L17.8 56.0L15.5 57.2L12.6 55.5L13.2 52.7L15.2 51.3L12.1 47.1L7.2 27.2L4.2 24.2L2.9 18.3L4.6 14.4L13.9 18.8L22.3 19.6L26.3 18.6L28.2 20.4L31.8 20.3L34.3 24.7L36.1 24.3L37.5 35.6L39.0 35.1L37.5 30.5L37.9 26.0L40.4 21.4L38.4 19.5L36.5 6.9L34.1 6.5L31.9 4.2L32.5 2.0ZM33.1 15.8L35.0 14.9L34.7 19.0L32.3 17.4ZM28.4 10.3L30.1 7.7L32.3 10.9L31.6 13.6L28.2 12.8Z"};
+const REGION_AT = {
+  "columbia valley": [46.25, -119.5], "yakima valley": [46.4, -120.3], "red mountain": [46.29, -119.43], "walla walla valley": [46.06, -118.33],
+  "horse heaven hills": [45.95, -119.6], "puget sound": [47.6, -122.4],
+  "willamette valley": [45.0, -123.1], "dundee hills": [45.27, -123.03], "eola-amity hills": [44.97, -123.15], "rogue valley": [42.3, -122.9],
+  "umpqua valley": [43.3, -123.3], "southern oregon": [42.8, -123.1],
+  "mendocino": [39.2, -123.4], "anderson valley": [39.05, -123.45], "lake county": [39.0, -122.8],
+  "sonoma": [38.45, -122.8], "sonoma county": [38.5, -122.85], "sonoma coast": [38.4, -123.0], "russian river valley": [38.5, -122.9],
+  "alexander valley": [38.7, -122.85], "dry creek valley": [38.65, -122.95], "carneros": [38.25, -122.35], "los carneros": [38.25, -122.35],
+  "napa valley": [38.42, -122.37], "napa": [38.42, -122.37], "lodi": [38.13, -121.28], "sierra foothills": [38.5, -120.8], "amador county": [38.4, -120.8],
+  "livermore valley": [37.66, -121.75], "santa cruz mountains": [37.18, -122.08], "santa clara county": [37.32, -121.92],
+  "santa clara valley": [37.05, -121.58], "monterey": [36.4, -121.4], "santa lucia highlands": [36.45, -121.4], "arroyo seco": [36.33, -121.33],
+  "central coast": [36.1, -121.0], "paso robles": [35.63, -120.69], "edna valley": [35.2, -120.6], "santa maria valley": [34.95, -120.4],
+  "santa ynez valley": [34.6, -120.1], "sta. rita hills": [34.65, -120.35], "santa rita hills": [34.65, -120.35], "santa barbara": [34.65, -120.1],
+  "temecula valley": [33.5, -117.1],
+};
+const mapXY = ([lat, lon]) => [(lon + 124.9) * Math.cos(40.75 * Math.PI / 180) * 20, (49.1 - lat) * 20];
+function drawMap() {
+  const all = groupBy(wines.map((_, i) => i), place).filter(([r]) => r);
+  const on = all.filter(([r]) => REGION_AT[r.toLowerCase()]), off = all.filter(([r]) => !REGION_AT[r.toLowerCase()]);
+  $("where").hidden = !all.length;
+  // labels sit in a column to the right, as near their dot's height as spacing allows
+  const pins = on.map(([r, idx]) => { const [x, y] = mapXY(REGION_AT[r.toLowerCase()]); return { r, idx, x, y, n: sum(idx.map(i => wines[i])) }; }).sort((a, b) => a.y - b.y);
+  const GAP = 22, TOP = 10, BOT = 330, LX = 196;
+  pins.forEach((p, i) => p.ly = Math.max(p.y, i ? pins[i - 1].ly + GAP : TOP));
+  for (let i = pins.length - 1; i >= 0; i--) pins[i].ly = Math.min(pins[i].ly, i < pins.length - 1 ? pins[i + 1].ly - GAP : BOT);
+  const at = (lat, lon, t) => { const [x, y] = mapXY([lat, lon]); return `<text class="ab" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle">${t}</text>`; };
+  $("map").setAttribute("viewBox", "0 0 370 340");
+  $("map").innerHTML = Object.values(STATES).map(d => `<path class="st" d="${d}"/>`).join("")
+    + at(47.3, -120.4, "WA") + at(43.9, -120.4, "OR") + at(36.9, -118.6, "CA")
+    + [...pins].sort((a, b) => b.n - a.n).map(p => { const r = 2 + 1.15 * Math.sqrt(p.n);   // big dots first, so small ones stay on top
+      return `<g class="pin" data-d="region" data-v="${esc(p.r)}" role="button" tabindex="0">
+        <rect class="hit" x="${LX - 6}" y="${(p.ly - 14).toFixed(1)}" width="${370 - LX + 6}" height="${GAP - 1}"/><circle class="hit" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12"/>
+        <path class="lead" d="M${(p.x + r + 2).toFixed(1)} ${p.y.toFixed(1)}L${LX - 26} ${p.ly.toFixed(1) - 4}H${LX - 6}"/>
+        <circle class="dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}"/>
+        <text class="lab" x="${LX}" y="${p.ly.toFixed(1)}">${esc(p.r)} <tspan class="n"></tspan></text></g>`; }).join("");
+  $("elsewhere").innerHTML = off.length ? "Elsewhere: " + off.map(([r]) => `<button data-d="region" data-v="${esc(r)}">${esc(r)} <span class="n"></span></button>`).join(" · ") : "";
+}
+function updateMap() {
+  document.querySelectorAll("#where [data-d]").forEach(p => {
+    const n = sum(wines.filter(w => place(w) === p.dataset.v && passes(w, "region")));
+    p.querySelector(".n").textContent = n;
+    p.classList.toggle("zero", !n); p.classList.toggle("on", pick.region === p.dataset.v);
+    p.setAttribute("aria-pressed", pick.region === p.dataset.v);
+    if (p.matches(".pin")) p.setAttribute("aria-label", `${p.dataset.v}: ${plural(n, "bottle")}`);
+  });
+}
+
 /* ---------- the list ---------- */
 function groupBy(idx, f) { const m = new Map(); idx.forEach(i => { const k = f(wines[i]); m.has(k) ? m.get(k).push(i) : m.set(k, [i]); }); return [...m]; }
 function sortKeys(d, arr) {
@@ -372,6 +457,7 @@ function lineHTML(is) {
 }
 
 function render() {
+  if (!$("map").childElementCount) drawMap();
   const all = wines.map((_, i) => i);
   const subDim = by === "producer" ? "type" : "producer";
   const secs = sortKeys(by, groupBy(all, DIM[by]));
@@ -449,6 +535,7 @@ function update() {
   const keys = Object.keys(pick);
   $("picks").innerHTML = keys.map(d => `<button class="pick" data-un="${d}" aria-label="Remove ${esc(LABEL(d, pick[d]))}">${esc(LABEL(d, pick[d]))}<span>×</span></button>`).join("")
     + (keys.length > 1 ? `<button class="clear" data-clear>clear</button>` : "");
+  updateMap();
 }
 
 function setPicks(next) { pick = next; writeURL(); flip(update, FL, 320); }
@@ -467,7 +554,7 @@ document.addEventListener("click", e => {
     return; }
   const f = e.target.closest("[data-d]");
   if (f && !f.disabled) {
-    const anchor = f.closest(".line, .sub"), keepTop = anchor?.getBoundingClientRect().top;
+    const anchor = f.closest(".line, .sub, .pin, .elsewhere"), keepTop = anchor?.getBoundingClientRect().top;
     toggle(f.dataset.d, f.dataset.v);
     // keep what you tapped under your finger
     if (anchor?.isConnected && !anchor.classList.contains("gone")) scrollBy(0, anchor.getBoundingClientRect().top - keepTop);
@@ -482,6 +569,8 @@ $("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase();
 new IntersectionObserver(([en]) => $("now").classList.toggle("stuck", en.intersectionRatio < 1), { threshold: 1, rootMargin: "-1px 0px 0px 0px" }).observe($("now"));
 readURL(); syncBy(); asOf(); recentlyOpened();
 $("print").addEventListener("click", () => print());
+// map pins are SVG groups: Enter or Space taps them, as with a button
+$("map").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".pin")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
 loadWines().then(w => { wines = w; render(); }).catch(err => { $("list").innerHTML = `<p class="empty">Couldn't read wines.json: ${esc(err.message)}</p>`; });
 
 // Offline copy and "add to home screen". Relative path so it works under /wine-cellar/.

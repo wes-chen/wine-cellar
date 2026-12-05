@@ -4,7 +4,7 @@
 //   shell file changes so old caches are dropped.
 // - Install also saves wines.json and the fonts, so the very first visit already works offline
 //   (on that visit the page fetched them before this worker was running).
-const VERSION = "v11";
+const VERSION = "v12";
 const SHELL = `shell-${VERSION}`, DATA = "data", FONTS = "fonts";
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
 

@@ -34,6 +34,10 @@ Edit `wines.json` and push, or tap **Edit the list** at the bottom of the page t
 
 Every field is optional except `producer`.
 
+## Where it's from
+
+At the foot of the list, a map of Washington, Oregon and California puts a dot on each region your wines come from, sized by bottles; tap a dot or its name to filter the list. The page knows the coordinates of the common West Coast regions (`REGION_AT` in `index.html`). A region it doesn't know is listed under the map as "Elsewhere" and still filters; to put it on the map, add it to `REGION_AT` as `"name": [latitude, longitude]`.
+
 ## Printing
 
 Tap **Print it** at the foot of the page (or use the browser's Print). You get the list as a wine list on white paper: two columns, one page for the current cellar, with no buttons, chart, links or prices. It prints what's showing, so filter first (tap Reds, or search "picchetti") to print just that part.
