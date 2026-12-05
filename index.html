@@ -52,7 +52,7 @@
   .yr:disabled .lab { color: var(--faint); }
   .on { color: var(--accent) !important; }
   .yr.on .lab { color: var(--accent); text-decoration: underline 1px; text-underline-offset: 4px; }
-  .zero { opacity: .35; }
+  .zero { opacity: .55; }
   @media (hover: hover) { .carte button:hover, .yr:not(:disabled):hover .lab { color: var(--accent); } }
 
   .cap { text-align: center; font-size: 13px; font-style: italic; color: var(--quiet); margin: 6px 0 0; }
@@ -91,6 +91,14 @@
   .total .dots { flex: 1; border-bottom: 1px dotted var(--rule); transform: translateY(-5px); min-width: 16px; }
   .total .val { font-variant-numeric: lining-nums tabular-nums; }
   .total:empty { display: none; }
+  .opened { margin: 44px 0 0; }
+  .opened h2 { color: var(--muted); font-size: 13px; letter-spacing: .3em; margin-bottom: 8px; }
+  .opened ol { list-style: none; margin: 0; padding: 0; }
+  .opened li { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; font-size: 16px; }
+  .opened li small { font-style: italic; color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .opened .dots { flex: 1; min-width: 12px; border-bottom: 1px dotted var(--rule); transform: translateY(-5px); }
+  .opened .when { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+  .opened .nm { white-space: nowrap; }
   .edit { text-align: center; font-size: 14px; color: var(--muted); margin: 56px 0 0; }
   .edit a { color: var(--fg); text-decoration: underline 1px var(--rule); text-underline-offset: 4px; padding: 8px 2px; }
   @media (hover: hover) { .edit a:hover { color: var(--accent); } }
@@ -107,7 +115,7 @@
   .vy .links { margin: 0 0 4px; }
   .vy .c { color: var(--muted); font-variant-numeric: lining-nums; }
   .links { display: block; margin-top: 6px; font-style: normal; font-size: 14px; }
-  .links a { color: var(--muted); text-decoration: underline 1px var(--rule); text-underline-offset: 4px; padding: 4px 0; }
+  .links a { color: var(--muted); text-decoration: underline 1px var(--rule); text-underline-offset: 4px; padding: 5px 0; }
   .links a::after { content: " ↗"; font-size: 12px; }
   @media (hover: hover) { .links a:hover { color: var(--accent); } }
   .tok { background: none; border: 0; cursor: pointer; text-align: left; }
@@ -144,6 +152,7 @@
     <button data-by="vintage" aria-pressed="false">vintage</button></p>
   <div id="list"></div>
   <div class="total" id="total" aria-live="polite"></div>
+  <div class="opened" id="opened" role="region" hidden aria-labelledby="opened-h"><h2 id="opened-h">Recently opened</h2><ol id="opened-list"></ol></div>
   <p class="edit"><a href="https://github.com/wes-chen/wine-cellar/edit/main/wines.json" target="_blank" rel="noopener">Edit the list</a> on GitHub</p>
 </main>
 <script>
@@ -236,13 +245,54 @@ const syncBy = () => document.querySelectorAll("[data-by]").forEach(x => x.setAt
 
 /* ---------- "as of": when wines.json last changed ---------- */
 // Offline both lookups fail; then the last date we saw is shown, or nothing.
+// One GitHub API call (60 an hour per phone, unauthenticated) serves both "as of" and "recently opened".
+const commits = fetch(`https://api.github.com/repos/${REPO}/commits?path=wines.json&per_page=15`)
+  .then(r => r.ok ? r.json() : null).catch(() => null);
 async function asOf() {
-  let d = null;
-  try { const r = await fetch(`https://api.github.com/repos/${REPO}/commits?path=wines.json&per_page=1`);
-    if (r.ok) d = (await r.json())[0]?.commit?.committer?.date; } catch {}
+  let d = (await commits)?.[0]?.commit?.committer?.date || null;
   if (!d) try { const r = await fetch("wines.json", { method: "HEAD", cache: "no-store" }); if (r.ok) d = r.headers.get("Last-Modified"); } catch {}
   if (d && !isNaN(new Date(d))) store.set("list.asof", d); else d = store.get("list.asof");
   if (d && !isNaN(new Date(d))) $("date").textContent = "As of " + new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+}
+
+/* ---------- recently opened: read from the history of wines.json ---------- */
+// Each change to wines.json is compared with the version before it (fetched by commit from
+// raw.githubusercontent.com, which isn't rate-limited). A quantity that drops counts as opened;
+// an entry that disappears counts too, unless it looks renamed (an added entry with the same
+// vintage and the same name, grape or producer). A commit's result never changes, so results
+// are kept on the phone; offline, the last list is shown.
+function openedBetween(a, b) {
+  const key = w => [w.producer, w.name, w.vintage].join("|");
+  const nb = new Map(b.map(w => [key(w), w])), na = new Set(a.map(key));
+  const added = b.filter(w => !na.has(key(w))), out = [];
+  for (const w of a) {
+    const now = nb.get(key(w));
+    if (now) { if (qty(now) < qty(w)) out.push([now, qty(w) - qty(now)]); continue; }
+    const i = added.findIndex(x => (x.vintage || 0) === (w.vintage || 0) && (x.name === w.name || (x.grape && x.grape === w.grape) || x.producer === w.producer));
+    if (i >= 0) { const x = added.splice(i, 1)[0]; if (qty(x) < qty(w)) out.push([x, qty(w) - qty(x)]); }
+    else if (qty(w) > 0) out.push([w, qty(w)]);
+  }
+  return out.map(([w, n]) => [w.name || w.grape || "", w.vintage || "NV", w.producer, n]);
+}
+async function recentlyOpened() {
+  let seen = {}; try { seen = JSON.parse(store.get("list.opened") || "{}"); } catch {}
+  const list = await commits;
+  if (Array.isArray(list) && list.length) {
+    const files = new Map();
+    const file = sha => files.get(sha) || files.set(sha, fetch(`https://raw.githubusercontent.com/${REPO}/${sha}/wines.json`)
+      .then(r => { if (!r.ok) throw r.status; return r.text(); })
+      .then(t => { try { const d = JSON.parse(t); return Array.isArray(d) ? d.filter(w => w && w.producer) : null; } catch { return null; } })).get(sha);
+    await Promise.all(list.slice(0, -1).map(async (c, i) => {
+      if (seen[c.sha]) return;
+      try { const [a, b] = await Promise.all([file(list[i + 1].sha), file(c.sha)]);   // older, newer
+        seen[c.sha] = { d: c.commit.author.date, o: a && b ? openedBetween(a, b) : [] }; } catch {}   // offline: try next time
+    }));
+    seen = Object.fromEntries(list.filter(c => seen[c.sha]).map(c => [c.sha, seen[c.sha]]));
+    store.set("list.opened", JSON.stringify(seen));
+  }
+  const rows = Object.values(seen).flatMap(e => e.o.map(o => [e.d, ...o])).sort((x, y) => y[0].localeCompare(x[0])).slice(0, 6);
+  $("opened").hidden = !rows.length;
+  $("opened-list").innerHTML = rows.map(([d, name, v, prod, n]) => `<li><span class="nm">${esc(name)} ${esc(String(v))}${n > 1 ? ` ×${n}` : ""}</span><small>${esc(prod)}</small><span class="dots"></span><span class="when">${esc(new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric" }))}</span></li>`).join("");
 }
 
 /* ---------- the list ---------- */
@@ -327,7 +377,7 @@ function update() {
     l.classList.toggle("open", isOpen); l.querySelector(".row").setAttribute("aria-expanded", isOpen);
   });
   document.querySelectorAll(".pgrp").forEach(g => g.classList.toggle("gone", !g.querySelector(".line:not(.gone)")));
-  document.querySelectorAll("section").forEach(s => {
+  document.querySelectorAll("#list > section").forEach(s => {
     const n = [...s.querySelectorAll(".line:not(.gone)")].reduce((t, l) => t + +l.dataset.n, 0);
     s.classList.toggle("gone", !n);
     s.querySelector("h2 small").textContent = n;
@@ -400,7 +450,7 @@ document.addEventListener("click", e => {
 });
 $("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); update(); });
 new IntersectionObserver(([en]) => $("now").classList.toggle("stuck", en.intersectionRatio < 1), { threshold: 1, rootMargin: "-1px 0px 0px 0px" }).observe($("now"));
-readURL(); syncBy(); asOf();
+readURL(); syncBy(); asOf(); recentlyOpened();
 loadWines().then(w => { wines = w; render(); }).catch(err => { $("list").innerHTML = `<p class="empty">Couldn't read wines.json: ${esc(err.message)}</p>`; });
 
 // Offline copy and "add to home screen". Relative path so it works under /wine-cellar/.

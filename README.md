@@ -34,6 +34,10 @@ Edit `wines.json` and push, or tap **Edit the list** at the bottom of the page t
 
 Every field is optional except `producer`.
 
+## Recently opened
+
+When you open a bottle, lower its `quantity` (or delete the entry) and commit. The page reads the history of `wines.json` on GitHub and lists the last few bottles that went down, with the date of the change, under **Recently opened** at the foot of the list. Renaming a wine doesn't count as opening it. Nothing to fill in; the section is hidden until there's something to show.
+
 ## Checks
 
 - **Every change to `wines.json`** (including edits on github.com) is checked by a GitHub Action: it must be valid JSON, use the fields above, and have sensible values (a real type, numbers without quotes or `$`, full links). A mistake shows as a red ✗ on the commit with the line number, and GitHub emails you. Run it yourself with `node .github/scripts/validate-wines.mjs`.
