@@ -70,7 +70,7 @@
 - Grid: single centered column, editorial. Masthead, style line and vintage strip centered like a menu; wine lines left-aligned with dot leaders to a right-aligned count.
 - Spacing rhythm: tight inside a producer (7px row padding), 16px before a producer, 34px between sections.
 - Signature layout move: the sticky Find bar (input, live count, value, chips) is the only chrome; "Arrange by" sits just below it, outside the sticky part.
-- Count line: when it no longer fits beside the input (e.g. "13 of 33 · $450 for 11 priced" next to a filter chip on a 390px phone), it wraps to its own right-aligned line inside the bar; the input keeps at least 8em.
+- Count line: the sticky bar shows only the bottle count ("33 bottles", "7 of 33"). The money total sits at the foot of the list as a closing row with a dotted leader ("33 bottles at list price ··· $1,687"), following the same filters; it's hidden when nothing shown has a price.
 - Responsive: mobile-first; checked at 390px with no horizontal scroll.
 
 ## Components and states
@@ -135,7 +135,7 @@
 
 ## Offline
 
-- `sw.js`: `wines.json` network-first with the last good copy as fallback; app shell (page, manifest, icons, rack redirect) cache-first with background refresh, versioned by `VERSION`; Google Fonts cached on first use; the GitHub API is never cached and fails quietly (the last known "As of" date is kept in localStorage).
+- `sw.js`: `wines.json` network-first with the last good copy as fallback; app shell (page, manifest, icons) cache-first with background refresh, versioned by `VERSION`; Google Fonts cached on first use; the GitHub API is never cached and fails quietly (the last known "As of" date is kept in localStorage).
 
 ## Slop audit
 
@@ -148,4 +148,5 @@
 
 - 2026-12-04: Replaced the shelf-rack design with the typeset wine list (approved preview `list2`). Added price per bottle in details and the value of shown bottles in the sticky bar, offline support (service worker, manifest, 🍷 app icon (kept from the original site)), `quiet` color token for small captions.
 - 2026-12-04: Added drink-soon marks (gold italic note on the row, text not just color) and a "N to drink soon" filter in the summary line, shown only when a wine is due; an "Edit the list" link to the GitHub editor at the foot of the page. Data: full winery names, Picchetti regions corrected from the winery's pages, drinkBy from the wineries' stated aging potential.
+- 2026-12-04: Moved the money total from the sticky bar to a closing row at the foot of the list (the user doesn't need it on screen all the time). Removed `rack.html`, the old redirect.
 - Earlier: shelf rack with chalk tags (rejected, along with label wall, honeycomb, tonight-picker, mosaic, vintage grid and crossfilter-chart prototypes).
