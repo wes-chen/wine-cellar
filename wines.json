@@ -9,11 +9,12 @@
     "quantity": 2
   },
   {
-    "producer": "Castle",
+    "producer": "Castello di Amorosa",
     "name": "Cabernet Sauvignon",
     "vintage": 2018,
     "type": "red",
     "grape": "Cabernet Sauvignon",
+    "region": "Napa Valley, CA",
     "quantity": 1
   },
   {
