@@ -37,14 +37,13 @@
   .mast .date { font-size: 14px; color: var(--muted); min-height: 1.45em; }
 
   /* contents: the cellar summarised in words, each a filter */
-  .carte { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin: 22px -12px 0; font-size: 15px; }
-  .carte button { background: none; border: 0; padding: 8px 3px; cursor: pointer; border-radius: 2px; transition: color 200ms, opacity 200ms; }
+  .carte { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; margin: 22px -12px 0; font-size: 15px; }
+  .carte button { background: none; border: 0; padding: 6px 2px; cursor: pointer; border-radius: 2px; transition: color 200ms, opacity 200ms; }
   .carte b { font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
-  .carte .sep { color: var(--rule); align-self: center; }
 
   /* the year strip: one tick per bottle */
-  .years { display: flex; justify-content: center; align-items: flex-end; gap: 2px; margin: 14px 0 0; }
-  .yr { display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: 0; padding: 4px 3px 2px; min-width: 38px; cursor: pointer; border-radius: 2px; }
+  .years { display: flex; justify-content: center; align-items: flex-end; gap: 0; margin: 14px 0 0; }
+  .yr { display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: 0; padding: 4px 0 2px; flex: 1 1 0; min-width: 0; max-width: 44px; cursor: pointer; border-radius: 2px; }
   .yr:disabled { cursor: default; }
   .yr .stk { display: flex; flex-direction: column-reverse; gap: 2px; min-height: 3px; }
   .yr .stk i { display: block; width: 16px; height: 3px; border-radius: 1px; background: var(--fg); transition: background-color 220ms; }
@@ -76,9 +75,9 @@
   section { margin-top: 34px; }
   h2 { text-align: center; font-weight: 500; font-size: 14px; letter-spacing: .38em; text-transform: uppercase; margin: 0 0 14px; color: var(--accent); }
   h2 small { letter-spacing: .1em; color: var(--muted); font-weight: 400; margin-left: .4em; }
-  .sub { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 2px; }
+  .sub { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; margin: 16px 0 2px; }
   .sub .tok { font-variant: small-caps; letter-spacing: .06em; font-weight: 600; font-size: 19px; padding: 0; }
-  .sub small { font-style: italic; color: var(--muted); font-size: 15px; }
+  .sub small { margin-left: auto; text-align: right; font-style: italic; color: var(--muted); font-size: 15px; }
   .line .row { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 7px 0; border: 0; background: none; text-align: left; cursor: pointer; }
   .line .nm { flex: none; max-width: 70%; }
   .line .v { font-variant-numeric: oldstyle-nums; }
@@ -116,9 +115,9 @@
   @media (hover: hover) { .tok:hover { color: var(--accent); } }
   .gone { display: none !important; }
   .empty { text-align: center; font-style: italic; color: var(--muted); margin-top: 48px; }
-  .arr { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+  .arr { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; font-size: 14px; color: var(--muted); margin: 6px 0 0; }
   .arr + #list > section:first-child { margin-top: 26px; }
-  .arr button { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 8px 4px; }
+  .arr button { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 8px 1px; }
   .arr button[aria-pressed="true"] { color: var(--fg); font-style: italic; text-decoration: underline 1px var(--accent); text-underline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { .line .more { transition: none; } }
 </style>
@@ -139,9 +138,9 @@
     <div class="picks" id="picks"></div>
   </div>
   <p class="arr">Arrange by
-    <button data-by="type" aria-pressed="true">style</button> ·
-    <button data-by="producer" aria-pressed="false">producer</button> ·
-    <button data-by="region" aria-pressed="false">region</button> ·
+    <button data-by="type" aria-pressed="true">style</button>
+    <button data-by="producer" aria-pressed="false">producer</button>
+    <button data-by="region" aria-pressed="false">region</button>
     <button data-by="vintage" aria-pressed="false">vintage</button></p>
   <div id="list"></div>
   <div class="total" id="total" aria-live="polite"></div>
@@ -159,8 +158,12 @@ const rankType = t => { const i = TYPES.indexOf(t); return i < 0 ? 99 : i; };
 const vint = w => w.vintage || "NV";
 const plural = (n, s) => `${n} ${s}${n === 1 ? "" : "s"}`;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const haystack = w => [w.producer, w.name, w.grape, w.region, w.vintage, w.type, w.notes, w.location].join(" ").toLowerCase();
-const matchesQuery = (w, q) => !q || q.split(/\s+/).every(t => haystack(w).includes(t));
+// Search: accents ignored ("rose" finds Rosé), plurals ok ("reds", "malbecs"), "wine" ignored ("red wine").
+const fold = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const haystack = w => fold([w.producer, w.name, w.grape, w.region, w.vintage, w.type, PLURAL[typeOf(w)], w.notes, w.location].join(" "));
+const matchesQuery = (w, q) => { const h = haystack(w);
+  return fold(q).split(/\s+/).filter(t => t && !/^wines?$/.test(t))
+    .every(t => h.includes(t) || (t.length > 3 && /s$/.test(t) && h.includes(t.replace(/e?s$/, "")))); };
 // Price per bottle: optional. Anything that isn't a positive number counts as "no price".
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const priceOf = w => { const p = Number(w.price); return w.price !== "" && w.price != null && p > 0 ? p : null; };
@@ -335,12 +338,12 @@ function update() {
 
   // contents line: counts by style given the other picks
   const types = sortKeys("type", groupBy(wines.map((_, i) => i), DIM.type));
-  $("carte").innerHTML = types.map(([t, idx], n) => {
+  $("carte").innerHTML = types.map(([t, idx]) => {
     const hit = sum(idx.map(i => wines[i]).filter(w => passes(w, "type")));
-    return `${n ? '<span class="sep">·</span>' : ""}<button data-d="type" data-v="${t}" class="${pick.type === t ? "on" : ""} ${hit ? "" : "zero"}" aria-pressed="${pick.type === t}"><b>${hit}</b> ${esc(PLURAL[t] || cap(t))}</button>`;
+    return `<button data-d="type" data-v="${t}" class="${pick.type === t ? "on" : ""} ${hit ? "" : "zero"}" aria-pressed="${pick.type === t}"><b>${hit}</b> ${esc(PLURAL[t] || cap(t))}</button>`;
   }).join("") + (wines.some(dueOf) ? (() => {
     const hit = sum(wines.filter(w => dueOf(w) && passes(w, "soon")));
-    return `<span class="sep">·</span><button data-d="soon" data-v="yes" class="due-f ${pick.soon ? "on" : ""} ${hit ? "" : "zero"}" aria-pressed="${!!pick.soon}"><b>${hit}</b> to drink soon</button>`;
+    return `<button data-d="soon" data-v="yes" class="due-f ${pick.soon ? "on" : ""} ${hit ? "" : "zero"}" aria-pressed="${!!pick.soon}"><b>${hit}</b> to drink soon</button>`;
   })() : "");
 
   // year strip

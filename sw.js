@@ -2,7 +2,7 @@
 // - wines.json: network first (edits show up right away), the last copy we saw when offline.
 // - App shell: served from the cache, refreshed in the background. Bump VERSION whenever a
 //   shell file changes so old caches are dropped.
-const VERSION = "v6";
+const VERSION = "v7";
 const SHELL = `shell-${VERSION}`, DATA = "data", FONTS = "fonts";
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
 
