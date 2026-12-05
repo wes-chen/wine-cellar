@@ -78,7 +78,7 @@
 - Filters: text buttons. Selected = gold text (style line, vintage label underlined); the filter also appears as a gold pill chip in the sticky bar with a ×; "clear" appears with two or more.
 - Style line counts and vintage ticks are crossfiltered: each reflects every filter except its own dimension. A style with nothing left fades to 35%.
 - Wine line: a button; tapping expands facts below it (grid-rows 0fr -> 1fr). Open line's name turns gold. Several vintages of one wine share a line; each vintage gets its own row of quantity, price, drink-by and links.
-- Facts: producer, grape, region, vintage, style as underlined tappable words; then quantity, "$65 a bottle", "drink by 2030", notes; then links in a fixed order: winery (Shop page / Winery site), Vivino, CellarTracker (exact page or "CellarTracker search").
+- Facts: producer, grape, region, vintage, style as underlined tappable words; then quantity, "$65", "drink by 2030", notes; then links in a fixed order: winery (Shop page / Winery site), Vivino, CellarTracker (exact page or "CellarTracker search").
 - Money: Intl.NumberFormat en-US USD, no decimals. A price that is missing, empty, zero or not a number counts as unpriced. With no priced bottles in view, no money text appears anywhere.
 - Inputs: one search field with a visible "Find" label; live filtering, no validation.
 - Empty: "Nothing on the list matches." Error: "Couldn't read wines.json: <parser message>". Loading: nothing (the file is small).

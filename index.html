@@ -261,7 +261,7 @@ function linksHTML(w) {
   return `<span class="links">${links.map(aLink).join(" · ")}</span>`;
 }
 const yearText = w => w.vintage ? String(w.vintage) : "Non-vintage";
-const priceText = w => priceOf(w) == null ? "" : `${money.format(priceOf(w))} a bottle`;
+const priceText = w => priceOf(w) == null ? "" : money.format(priceOf(w));
 
 // One line per wine; several vintages of the same wine share a line (a "vertical").
 function lineHTML(is) {
