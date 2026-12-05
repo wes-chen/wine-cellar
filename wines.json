@@ -6,7 +6,11 @@
     "type": "white",
     "grape": "Riesling",
     "region": "Columbia Valley, WA",
-    "quantity": 2
+    "quantity": 2,
+    "url": "https://www.ste-michelle.com/shop/eroica",
+    "vivino": "https://www.vivino.com/en/eroica-xlc-dry-riesling/w/7472723?year=2020",
+    "cellartracker": "https://www.cellartracker.com/wine.asp?iWine=5002710",
+    "price": 45
   },
   {
     "producer": "Castello di Amorosa",
@@ -15,7 +19,10 @@
     "type": "red",
     "grape": "Cabernet Sauvignon",
     "region": "Napa Valley, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://castellodiamorosa.com/wine/2018-cabernet-sauvignon-napa-valley",
+    "vivino": "https://www.vivino.com/en/castello-di-amorosa-cabernet-sauvignon/w/1829367?year=2018",
+    "price": 85
   },
   {
     "producer": "Picchetti",
@@ -24,7 +31,9 @@
     "type": "red",
     "grape": "Merlot",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://www.picchetti.com/product?productid=1F25CE14-C35E-49C5-A655-2A32C8119F6A",
+    "price": 54.95
   },
   {
     "producer": "Picchetti",
@@ -33,7 +42,10 @@
     "type": "red",
     "grape": "Malbec",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://www.picchetti.com/product?productid=BDD350B3-52AD-4A13-A003-D5A923516334",
+    "vivino": "https://www.vivino.com/en/picchetti-red-tail-vineyard-malbec/w/9142120?year=2022",
+    "price": 49.95
   },
   {
     "producer": "Picchetti",
@@ -42,7 +54,9 @@
     "type": "red",
     "grape": "Sangiovese",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://www.picchetti.com/product?productid=4402729B-497C-4356-B135-F14D19F1E657",
+    "price": 49.95
   },
   {
     "producer": "Picchetti",
@@ -51,7 +65,9 @@
     "type": "red",
     "grape": "Syrah",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://www.picchetti.com/product?productid=AF4FDB34-8160-45C9-A279-64A45E53FB0F",
+    "price": 58.95
   },
   {
     "producer": "Picchetti",
@@ -60,7 +76,10 @@
     "type": "red",
     "grape": "Zinfandel",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://www.picchetti.com/",
+    "vivino": "https://www.vivino.com/en/picchetti-picchetti-estate-zinfandel/w/1124696?year=2022",
+    "price": 69.95
   },
   {
     "producer": "Picchetti",
@@ -69,7 +88,10 @@
     "type": "red",
     "grape": "Malbec",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://www.picchetti.com/",
+    "vivino": "https://www.vivino.com/en/picchetti-red-tail-vineyard-malbec/w/9142120?year=2021",
+    "price": 49.95
   },
   {
     "producer": "Picchetti",
@@ -78,7 +100,9 @@
     "type": "red",
     "grape": "Malbec",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://www.picchetti.com/",
+    "price": 49.95
   },
   {
     "producer": "Picchetti",
@@ -87,7 +111,9 @@
     "type": "red",
     "grape": "Cinsault",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://www.picchetti.com/",
+    "price": 58.95
   },
   {
     "producer": "Picchetti",
@@ -96,7 +122,10 @@
     "type": "red",
     "grape": "Cabernet Sauvignon",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://www.picchetti.com/product?productid=1AAAA346-73B6-415C-8AA8-BFED7DE3D492",
+    "vivino": "https://www.vivino.com/en/picchetti-arastradero-vineyard-cabernet-sauvignon/w/1632250?year=2023",
+    "price": 69.95
   },
   {
     "producer": "Picchetti",
@@ -105,7 +134,10 @@
     "type": "red",
     "grape": "Red blend",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://www.picchetti.com/product?productid=148074E2-9C13-4887-B76A-0016AB99F9AA",
+    "vivino": "https://www.vivino.com/en/picchetti-brothers-blend/w/5935398?year=2023",
+    "price": 54.95
   },
   {
     "producer": "Vidovich",
@@ -113,7 +145,9 @@
     "vintage": 2025,
     "type": "rosé",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 2
+    "quantity": 2,
+    "url": "https://vidovichvineyards.com/",
+    "price": 32
   },
   {
     "producer": "Vidovich",
@@ -122,7 +156,9 @@
     "type": "red",
     "grape": "Pinot Noir",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://vidovichvineyards.com/",
+    "price": 38
   },
   {
     "producer": "Vidovich",
@@ -131,14 +167,19 @@
     "type": "white",
     "grape": "Chardonnay",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://vidovichvineyards.com/",
+    "price": 38
   },
   {
     "producer": "Vidovich",
     "name": "Solera",
     "type": "fortified",
     "region": "Santa Cruz Mountains, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://vidovichvineyards.com/shop#!/Solera-NV/p/677824461",
+    "vivino": "https://www.vivino.com/en/vidovich-vineyards-monte-bello-road-estate-solera/w/13850364",
+    "price": 25
   },
   {
     "producer": "MacRostie",
@@ -147,7 +188,9 @@
     "type": "sparkling",
     "grape": "Chardonnay",
     "region": "Sonoma, CA",
-    "quantity": 4
+    "quantity": 4,
+    "url": "https://macrostiewinery.com/",
+    "price": 55
   },
   {
     "producer": "MacRostie",
@@ -156,7 +199,10 @@
     "type": "sparkling",
     "grape": "Pinot Noir",
     "region": "Sonoma, CA",
-    "quantity": 4
+    "quantity": 4,
+    "url": "https://macrostiewinery.com/",
+    "vivino": "https://www.vivino.com/en/macrostie-blanc-de-noirs/w/12375184?year=2022",
+    "price": 55
   },
   {
     "producer": "MacRostie",
@@ -164,14 +210,20 @@
     "vintage": 2022,
     "type": "sparkling",
     "region": "Sonoma, CA",
-    "quantity": 4
+    "quantity": 4,
+    "url": "https://macrostiewinery.com/wines/2022-brut-rose",
+    "vivino": "https://www.vivino.com/en/macrostie-brut-rose-sonoma-coast-sparkling/w/7730014?year=2022",
+    "price": 55
   },
   {
     "producer": "Kirigin Cellars",
     "name": "Grand Cuvée",
-    "type": "red",
+    "type": "sparkling",
     "region": "Santa Clara Valley, CA",
-    "quantity": 2
+    "quantity": 2,
+    "url": "https://kirigincellars.orderport.net/product-details/0097/Grand-Cuvee-Champagne",
+    "vivino": "https://www.vivino.com/en/kirigin-grand-cuvee-champagne/w/2241254",
+    "price": 39.9
   },
   {
     "producer": "Kirigin Cellars",
@@ -180,6 +232,9 @@
     "type": "red",
     "grape": "Tempranillo",
     "region": "Santa Clara Valley, CA",
-    "quantity": 1
+    "quantity": 1,
+    "url": "https://kirigincellars.com/",
+    "vivino": "https://www.vivino.com/en/kirigin-tempranillo/w/4523003?year=2022",
+    "price": 39.9
   }
 ]

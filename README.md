@@ -1,6 +1,16 @@
 # Wine Cellar
 
-A tiny GitHub Pages site listing the wines I currently have.
+A tiny GitHub Pages site listing the wines I currently have, set like a restaurant wine list. Made for a phone.
+
+- **The list is the filter.** The top line counts bottles by style; the strip under it has one mark per bottle, by vintage. Tap a style or a year to narrow the list. Open any wine and every word in its details (producer, grape, region, vintage, style) is a filter too.
+- **Find** searches everything (producer, name, grape, region, year, notes, location). The bar sticks to the top with a live count of the bottles shown, and the filters in play as chips you can tap off.
+- **Arrange by** style, producer, region or vintage. Several vintages of the same wine share one line.
+- Each wine links out in a fixed order: the winery (its shop page, or the winery site), Vivino, then CellarTracker (the exact page, or a CellarTracker search).
+- Filters live in the URL, so the phone's back gesture undoes the last tap and a filtered view can be bookmarked.
+- "As of" under the title is the date `wines.json` last changed (from its last commit on GitHub).
+- Works offline and can be added to the home screen. `wines.json` is always fetched fresh when there's a connection, so an edit shows up on the next load; offline you see the last copy.
+
+Design decisions live in `DESIGN.md`.
 
 ## Updating
 
@@ -16,9 +26,11 @@ Edit `wines.json` and push (or edit it right on github.com). Each wine is one ob
 | `region` | `"Santa Cruz Mountains"` | |
 | `quantity` | `2` | set to `0` (or delete the entry) when it's gone |
 | `location` | `"Rack A"` | where it's stored |
-| `drinkFrom` / `drinkBy` | `2025` / `2035` | drinking window, drives the "ready" badge |
-| `price` | `65` | per bottle |
+| `drinkFrom` / `drinkBy` | `2025` / `2035` | drinking window. `drinkBy` shows as "drink by 2035" in the wine's details; `drinkFrom` is kept for your records and not shown |
+| `price` | `65` | per bottle, in dollars (cents are fine). Shows as "$65 a bottle" in the wine's details, and the bar at the top adds up price × quantity for the bottles shown: "33 bottles · $1,240". If only some of them have a price it says so: "$1,067 for 20 priced". Leave it out if you don't know it; with no prices at all, nothing about money appears |
 | `notes` | `"Gift from Sam"` | |
+| `url` | `"https://www.picchetti.com/product?productid=…"` | the wine's page in the winery's shop, or the winery's home page if there isn't one. A url used by one wine shows as "listing"; one shared by several of a producer's wines shows as "site", and wines with no url borrow it |
+| `vivino` / `cellartracker` | `"https://www.vivino.com/en/…/w/9142120?year=2022"` | the wine's exact page on that site. Without `vivino` there's no Vivino link (its site search isn't reliable); without `cellartracker` the link is a CellarTracker search |
 
 Every field is optional except `producer`.
 
@@ -27,3 +39,5 @@ Every field is optional except `producer`.
 ```bash
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
+
+The service worker (`sw.js`) caches the page itself. After changing `index.html`, `sw.js`, the manifest or the icons, bump `VERSION` in `sw.js` so phones pick up the new copy. Editing `wines.json` needs nothing extra.
