@@ -174,24 +174,45 @@
   },
   {
     "producer": "Vidovich Vineyards",
-    "name": "Chardonnay",
-    "vintage": 2025,
-    "type": "white",
-    "grape": "Chardonnay",
+    "name": "Lake Vineyards Cabernet Sauvignon",
+    "vintage": 2020,
+    "type": "red",
+    "grape": "Cabernet Sauvignon",
     "region": "Santa Cruz Mountains, CA",
     "quantity": 1,
-    "price": 38,
-    "url": "https://vidovichvineyards.com/"
+    "price": 38
   },
   {
     "producer": "Vidovich Vineyards",
-    "name": "Solera",
-    "type": "fortified",
+    "name": "Lake Vineyards Cabernet Sauvignon",
+    "vintage": 2021,
+    "type": "red",
+    "grape": "Cabernet Sauvignon",
     "region": "Santa Cruz Mountains, CA",
     "quantity": 1,
-    "price": 25,
-    "url": "https://vidovichvineyards.com/shop#!/Solera-NV/p/677824461",
-    "vivino": "https://www.vivino.com/en/vidovich-vineyards-monte-bello-road-estate-solera/w/13850364"
+    "price": 38,
+    "url": "https://vidovichvineyards.com/shop#!/2021-Lake-Vineyards-Cabernet-Sauvignon/p/677884753"
+  },
+  {
+    "producer": "Vidovich Vineyards",
+    "name": "Lake Vineyards Cabernet Sauvignon",
+    "vintage": 2022,
+    "type": "red",
+    "grape": "Cabernet Sauvignon",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1,
+    "price": 38,
+    "url": "https://vidovichvineyards.com/shop#!/2022-Lake-Vineyards-Cabernet-Sauvignon/p/677884754"
+  },
+  {
+    "producer": "Vidovich Vineyards",
+    "name": "Lake Vineyards Cabernet Sauvignon",
+    "vintage": 2023,
+    "type": "red",
+    "grape": "Cabernet Sauvignon",
+    "region": "Santa Cruz Mountains, CA",
+    "quantity": 1,
+    "price": 38
   },
   {
     "producer": "MacRostie Winery",
