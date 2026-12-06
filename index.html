@@ -101,7 +101,6 @@
   .total .dots { flex: 1; border-bottom: 1px dotted var(--rule); transform: translateY(-5px); min-width: 16px; }
   .total .val { font-variant-numeric: lining-nums tabular-nums; }
   .total:empty { display: none; }
-  .total.paid { margin-top: 0; padding-top: 4px; border-top: 0; }
   .opened { margin: 44px 0 0; }
   .opened + .opened { margin-top: 34px; }
   .opened ol { list-style: none; margin: 0; padding: 0; }
@@ -176,7 +175,7 @@
     main { max-width: none; padding: 0; }
     #list { max-width: 120mm; margin: 7mm auto 0; padding: 0 1.5mm; }   /* one style showing: a centered column */
     #list:has(> section:not(.gone) ~ section:not(.gone)) { max-width: none; columns: 2; column-gap: 12mm; column-rule: 1px solid var(--rule); }
-    .carte, .years, .cap, .now, .arr, .total, .paid, .where, .opened, .edit, .line .more, .line .due, .orn { display: none !important; }
+    .carte, .years, .cap, .now, .arr, .total, .where, .opened, .edit, .line .more, .line .due, .orn { display: none !important; }
     .mast { margin-bottom: 4mm; }
     .mast h1 { font-size: 30pt; margin: 2mm 0 1mm; }
     .mast .house, .mast .date { color: var(--muted); }
@@ -216,7 +215,6 @@
     <button data-by="vintage" aria-pressed="false">vintage</button></p>
   <div id="list"></div>
   <div class="total" id="total" aria-live="polite"></div>
-  <div class="total paid" id="paid"></div>
   <div class="where" id="where" role="region" aria-labelledby="where-h" hidden><h2 class="foot-h" id="where-h">Where it’s from</h2><svg id="map" role="group" aria-label="Regions on a map of Washington, Oregon and California"></svg><p class="elsewhere" id="elsewhere"></p></div>
   <div class="opened" id="opened" role="region" hidden aria-labelledby="opened-h"><h2 class="foot-h" id="opened-h">Recently opened</h2><ol id="opened-list"></ol></div>
   <div class="opened" id="added" role="region" hidden aria-labelledby="added-h"><h2 class="foot-h" id="added-h">Recently added</h2><ol id="added-list"></ol></div>
@@ -242,7 +240,6 @@ const matchesQuery = (w, q) => { const h = haystack(w);
     .every(t => h.includes(t) || (t.length > 3 && /s$/.test(t) && h.includes(t.replace(/e?s$/, "")))); };
 // Price per bottle: optional. Anything that isn't a positive number counts as "no price".
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-const paidOf = w => { const p = Number(w.paid); return w.paid !== "" && w.paid != null && p > 0 ? p : null; };
 const priceOf = w => { const p = Number(w.price); return w.price !== "" && w.price != null && p > 0 ? p : null; };
 
 async function loadWines() {
@@ -460,9 +457,7 @@ function linksHTML(w) {
   return `<span class="links">${links.map(aLink).join(" · ")}</span>`;
 }
 const yearText = w => w.vintage ? String(w.vintage) : "Non-vintage";
-// "$38", or "$38, paid $32" when what you paid is known and differs from list.
-const priceText = w => { const p = priceOf(w), d = paidOf(w);
-  return [p != null && money.format(p), d != null && d !== p && "paid " + money.format(d)].filter(Boolean).join(", "); };
+const priceText = w => priceOf(w) == null ? "" : money.format(priceOf(w));
 
 // One line per wine; several vintages of the same wine share a line (a "vertical").
 function lineHTML(is) {
@@ -558,8 +553,6 @@ function update() {
   // at the foot: what the shown bottles are worth at list price (only those with a price)
   const priced = match.filter(w => priceOf(w) != null), pn = sum(priced);
   const value = priced.reduce((t, w) => t + priceOf(w) * qty(w), 0);
-  const paid = match.filter(w => paidOf(w) != null), dn = sum(paid);
-  $("paid").innerHTML = !dn ? "" : `<span class="lab">${plural(dn, "bottle")} as paid</span><span class="dots"></span><span class="val">${money.format(paid.reduce((t, w) => t + paidOf(w) * qty(w), 0))}</span>`;
   $("total").innerHTML = !pn ? "" : `<span class="lab">${plural(pn, "bottle")} at list price${pn < n ? ` <small>(${n - pn} without a price)</small>` : ""}</span><span class="dots"></span><span class="val">${money.format(value)}</span>`;
   const keys = Object.keys(pick);
   $("picks").innerHTML = keys.map(d => `<button class="pick" data-un="${d}" aria-label="Remove ${esc(LABEL(d, pick[d]))}">${esc(LABEL(d, pick[d]))}<span>×</span></button>`).join("")
