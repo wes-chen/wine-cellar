@@ -231,7 +231,8 @@
     "region": "Sonoma, CA",
     "quantity": 4,
     "price": 55,
-    "url": "https://macrostiewinery.com/"
+    "url": "https://macrostiewinery.com/",
+    "paid": 44
   },
   {
     "producer": "MacRostie Winery",
@@ -243,7 +244,8 @@
     "quantity": 4,
     "price": 55,
     "url": "https://macrostiewinery.com/",
-    "vivino": "https://www.vivino.com/en/macrostie-blanc-de-noirs/w/12375184?year=2022"
+    "vivino": "https://www.vivino.com/en/macrostie-blanc-de-noirs/w/12375184?year=2022",
+    "paid": 44
   },
   {
     "producer": "MacRostie Winery",
@@ -254,7 +256,8 @@
     "quantity": 4,
     "price": 55,
     "url": "https://macrostiewinery.com/wines/2022-brut-rose",
-    "vivino": "https://www.vivino.com/en/macrostie-brut-rose-sonoma-coast-sparkling/w/7730014?year=2022"
+    "vivino": "https://www.vivino.com/en/macrostie-brut-rose-sonoma-coast-sparkling/w/7730014?year=2022",
+    "paid": 44
   },
   {
     "producer": "Kirigin Cellars",
