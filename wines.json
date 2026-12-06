@@ -159,7 +159,8 @@
     "region": "Santa Cruz Mountains, CA",
     "quantity": 2,
     "price": 32,
-    "url": "https://vidovichvineyards.com/"
+    "url": "https://vidovichvineyards.com/",
+    "paid": 27.2
   },
   {
     "producer": "Vidovich Vineyards",
@@ -170,7 +171,8 @@
     "region": "Santa Cruz Mountains, CA",
     "quantity": 1,
     "price": 38,
-    "url": "https://vidovichvineyards.com/"
+    "url": "https://vidovichvineyards.com/",
+    "paid": 32.3
   },
   {
     "producer": "Vidovich Vineyards",
