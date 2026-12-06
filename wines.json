@@ -180,7 +180,9 @@
     "grape": "Cabernet Sauvignon",
     "region": "Santa Cruz Mountains, CA",
     "quantity": 1,
-    "price": 38
+    "price": 38,
+    "url": "https://vidovichvineyards.com/shop#!/2020-Lake-Vineyards-Cabernet-Sauvignon/p/593779972",
+    "paid": 32.3
   },
   {
     "producer": "Vidovich Vineyards",
@@ -191,7 +193,8 @@
     "region": "Santa Cruz Mountains, CA",
     "quantity": 1,
     "price": 38,
-    "url": "https://vidovichvineyards.com/shop#!/2021-Lake-Vineyards-Cabernet-Sauvignon/p/677884753"
+    "url": "https://vidovichvineyards.com/shop#!/2021-Lake-Vineyards-Cabernet-Sauvignon/p/677884753",
+    "paid": 32.3
   },
   {
     "producer": "Vidovich Vineyards",
@@ -202,7 +205,8 @@
     "region": "Santa Cruz Mountains, CA",
     "quantity": 1,
     "price": 38,
-    "url": "https://vidovichvineyards.com/shop#!/2022-Lake-Vineyards-Cabernet-Sauvignon/p/677884754"
+    "url": "https://vidovichvineyards.com/shop#!/2022-Lake-Vineyards-Cabernet-Sauvignon/p/677884754",
+    "paid": 32.3
   },
   {
     "producer": "Vidovich Vineyards",
@@ -212,7 +216,9 @@
     "grape": "Cabernet Sauvignon",
     "region": "Santa Cruz Mountains, CA",
     "quantity": 1,
-    "price": 38
+    "price": 38,
+    "url": "https://vidovichvineyards.com/shop#!/2023-Lake-Vineyards-Cabernet-Sauvignon/p/798676238",
+    "paid": 32.3
   },
   {
     "producer": "MacRostie Winery",

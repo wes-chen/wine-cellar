@@ -61,6 +61,7 @@ const FIELDS = {
   drinkFrom: [v => isYear(v, 2200), "a year like 2026 without quotes"],
   drinkBy: [v => isYear(v, 2200), "a year like 2032 without quotes"],
   price: [v => typeof v === "number" && v >= 0, "a number without $ or quotes, like 54.95"],
+  paid: [v => typeof v === "number" && v >= 0, "a number without $ or quotes, like 32.30"],
   notes: [isText, "text"],
   url: [isUrl, "a full link starting with https://"],
   vivino: [isUrl, "a full link starting with https://"],

@@ -28,6 +28,7 @@ Edit `wines.json` and push, or tap **Edit the list** at the bottom of the page t
 | `location` | `"Rack A"` | where it's stored |
 | `drinkFrom` / `drinkBy` | `2025` / `2035` | drinking window. `drinkBy` shows as "drink by X" in a wine's details; a wine whose `drinkBy` is this year or next is marked "drink soon" (earlier: "past its window"), and the summary line gets a "N to drink soon" filter. `drinkFrom` isn't shown yet |
 | `price` | `54.95` | list price per bottle, a number without `$` or quotes. Shows as "$55" in the wine's details; the last line of the list totals the bottles shown, e.g. "33 bottles at list price ··· $1,687", and says how many have no price |
+| `paid` | `32.30` | what you actually paid per bottle (after a club discount, say), optional. Shows as "$38, paid $32" in the wine's details; under the list-price total, a second row adds up what you paid for the bottles shown that have it, e.g. "4 bottles as paid ··· $129" |
 | `notes` | `"Gift from Sam"` | |
 | `url` | `"https://www.picchetti.com/product?productid=…"` | the wine's page in the winery's shop, or the winery's home page if there isn't one. A url used by one wine shows as "listing"; one shared by several of a producer's wines shows as "site", and wines with no url borrow it |
 | `vivino` / `cellartracker` | `"https://www.vivino.com/en/…/w/9142120?year=2022"` | the wine's exact page on that site. Without `vivino` there's no Vivino link (its site search isn't reliable); without `cellartracker` the link is a CellarTracker search |
@@ -42,9 +43,9 @@ At the foot of the list, a map of Washington, Oregon and California puts a dot o
 
 Tap **Print it** at the foot of the page (or use the browser's Print). You get the list as a wine list on white paper: two columns, one page for the current cellar, with no buttons, chart, links or prices. It prints what's showing, so filter first (tap Reds, or search "picchetti") to print just that part.
 
-## Recently opened
+## Recently opened and added
 
-When you open a bottle, lower its `quantity` (or delete the entry) and commit. The page reads the history of `wines.json` on GitHub and lists the last few bottles that went down, with the date of the change, under **Recently opened** at the foot of the list. Renaming a wine doesn't count as opening it. Nothing to fill in; the section is hidden until there's something to show.
+When you open a bottle, lower its `quantity` (or delete the entry) and commit. The page reads the history of `wines.json` on GitHub and lists the last few bottles that went down, with the date of the change, under **Recently opened** at the foot of the list. Renaming a wine doesn't count as opening it. Bottles you add work the same way: a new entry, or a `quantity` that goes up, is listed under **Recently added**, so a purchase shows with its date. Nothing to fill in; each section is hidden until there's something to show.
 
 ## Checks
 
