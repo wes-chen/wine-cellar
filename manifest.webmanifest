@@ -1,6 +1,6 @@
 {
-  "name": "Wine List",
-  "short_name": "Wine List",
+  "name": "Wine Cellar",
+  "short_name": "Wine Cellar",
   "description": "What's in the cellar.",
   "start_url": "./",
   "scope": "./",
